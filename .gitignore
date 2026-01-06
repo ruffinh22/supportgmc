@@ -1,0 +1,16 @@
+node_modules/
+vendor/
+.env
+.DS_Store
+*.log
+uploads/*
+!uploads/.gitkeep
+/public/vendor
+/config/database.php
+composer.lock
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.htaccess
