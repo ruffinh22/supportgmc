@@ -41,9 +41,7 @@ require_once __DIR__ . '/session.php';
             content: '';
             position: absolute;
             inset: 0;
-            background-image: 
-                repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(212, 175, 55, 0.02) 40px, rgba(212, 175, 55, 0.02) 80px),
-                repeating-linear-gradient(-45deg, transparent, transparent 40px, rgba(255, 255, 255, 0.01) 40px, rgba(255, 255, 255, 0.01) 80px);
+            background: transparent;
             pointer-events: none;
         }
 
@@ -99,15 +97,16 @@ require_once __DIR__ . '/session.php';
         .navbar-gov-menu {
             display: flex;
             align-items: center;
-            height: 50px;
+            height: auto;
             gap: 2px;
             list-style: none;
             margin: 0;
             padding: 0;
+            background: transparent;
         }
 
         .navbar-gov-item {
-            height: 50px;
+            height: auto;
             display: flex;
             align-items: center;
         }
@@ -199,7 +198,8 @@ require_once __DIR__ . '/session.php';
         .navbar-gov-dropdown {
             display: none;
             position: absolute;
-            top: 45px;
+            top: 100%;
+            left: auto;
             right: 0;
             background: linear-gradient(135deg, #0f1829 0%, #1a2642 100%);
             border: 2px solid #d4af37;
@@ -310,68 +310,273 @@ require_once __DIR__ . '/session.php';
         .navbar-gov.scrolled .navbar-gov-menu,
         .navbar-gov.scrolled .navbar-gov-item,
         .navbar-gov.scrolled .navbar-gov-link {
-            height: 45px;
+            height: auto;
         }
 
-        /* RESPONSIVE */
-        @media (max-width: 991px) {
-            .navbar-gov {
-                height: auto;
-            }
+        /* RESPONSIVE - Menu Mobile corrigé */
+@media (max-width: 991px) {
+    .navbar-gov {
+        height: 50px;
+    }
 
-            .navbar-gov-container {
-                height: 50px;
-            }
+    .navbar-gov-container {
+        height: 50px;
+        flex-wrap: nowrap;
+    }
 
-            .navbar-gov-toggle {
-                display: block;
-            }
+    .navbar-gov-toggle {
+        display: block;
+    }
 
-            .navbar-gov-menu {
-                display: none;
-                position: absolute;
-                top: 50px;
-                left: 0;
-                right: 0;
-                background: rgba(10, 22, 40, 0.98);
-                flex-direction: column;
-                align-items: stretch;
-                border-top: 1px solid rgba(212, 175, 55, 0.2);
-                padding: 10px 0;
-                gap: 0;
-            }
+    /* PROFILE OPEN STATE - Mobile seulement */
+    .navbar-gov.profile-open .navbar-gov-item:not(.navbar-gov-user),
+    .navbar-gov.profile-open .navbar-gov-separator {
+        display: none;
+    }
 
-            .navbar-gov-menu.show {
-                display: flex;
-            }
+    /* MENU MOBILE DÉROULANT */
+    .navbar-gov-menu {
+        display: none;
+        position: absolute;
+        top: 50px;
+        right: 0;
+        left: auto;
+        width: 180px;
+        max-width: 38.5vw;
+        background: #0a1628;
+        flex-direction: column;
+        align-items: stretch;
+        border: 3px solid #d4af37;
+        border-top: none;
+        border-radius: 0 0 12px 12px;
+        padding: 8px 0;
+        gap: 0;
+        box-shadow: -5px 10px 30px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(212, 175, 55, 0.2);
+        z-index: 999;
+        overflow: visible;
+        list-style: none;
+        margin: 0;
+        min-width: fit-content;
+        height: auto;
+    }
 
-            .navbar-gov-item {
-                height: auto;
-                width: 100%;
-            }
+    .navbar-gov-menu.show {
+        display: flex !important;
+        animation: slideDown 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
 
-            .navbar-gov-link {
-                height: 44px;
-                padding: 0 20px;
-                border-bottom: none;
-                border-left: 3px solid transparent;
-            }
-
-            .navbar-gov-link:hover {
-                border-left-color: #d4af37;
-                border-bottom-color: transparent;
-            }
-
-            .navbar-gov-separator {
-                display: none;
-            }
-
-            .navbar-gov-user-btn {
-                width: calc(100% - 40px);
-                margin: 0 20px;
-                justify-content: flex-start;
-            }
+    @keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
         }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* ITEMS DE MENU */
+    .navbar-gov-item {
+        height: auto;
+        width: 100%;
+        margin: 2px 6px;
+        display: flex;
+        align-items: center;
+    }
+
+    .navbar-gov-link {
+        display: flex;
+        align-items: center;
+        height: auto;
+        min-height: 46px;
+        padding: 8px 14px;
+        border-bottom: none;
+        border-left: 4px solid transparent;
+        color: #ffffff;
+        background: rgba(26, 38, 66, 0.5);
+        transition: all 0.3s ease;
+        font-size: 0.95rem;
+        margin: 0;
+        border-radius: 6px;
+        text-decoration: none;
+        gap: 10px;
+        width: 100%;
+    }
+
+    .navbar-gov-link i {
+        font-size: 1rem;
+        width: 20px;
+        text-align: center;
+        margin-right: 0;
+    }
+
+    .navbar-gov-link span {
+        flex: 1;
+    }
+
+    .navbar-gov-link:hover,
+    .navbar-gov-link:focus {
+        border-left-color: #d4af37;
+        background: rgba(212, 175, 55, 0.25);
+        color: #d4af37;
+        padding-left: 22px;
+        text-decoration: none;
+    }
+
+    /* SÉPARATEUR CACHÉ */
+    .navbar-gov-separator {
+        display: none;
+    }
+
+    /* SECTION UTILISATEUR */
+    .navbar-gov-user {
+        padding: 8px 10px;
+        background: transparent;
+        width: 100%;
+        position: relative;
+    }
+
+    .navbar-gov-user-btn {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        margin: 0;
+        justify-content: flex-start;
+        background: rgba(212, 175, 55, 0.3);
+        border: 2px solid rgba(212, 175, 55, 0.6);
+        height: 52px;
+        padding: 0 15px;
+        border-radius: 6px;
+        gap: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .navbar-gov-user-btn:hover {
+        background: rgba(212, 175, 55, 0.4);
+        border-color: #d4af37;
+    }
+
+    .navbar-gov-avatar {
+        width: 28px;
+        height: 28px;
+        flex-shrink: 0;
+    }
+
+    .navbar-gov-user-btn span {
+        flex: 1;
+        text-align: left;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .navbar-gov-user-btn .fa-chevron-down {
+        flex-shrink: 0;
+        margin-left: auto;
+    }
+
+    /* DROPDOWN UTILISATEUR */
+    .navbar-gov-dropdown {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: auto;
+        background: #0a1628;
+        border: 2px solid rgba(212, 175, 55, 0.5);
+        border-radius: 8px;
+        box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.8);
+        padding: 6px;
+        min-width: 220px;
+    }
+
+    .navbar-gov-dropdown.show {
+        display: block;
+    }
+
+    .navbar-gov-dropdown-item {
+        display: flex;
+        align-items: center;
+        color: #ffffff;
+        background: rgba(26, 38, 66, 0.3);
+        margin: 3px;
+        padding: 12px 14px;
+        min-height: 46px;
+        border-radius: 6px;
+        text-decoration: none;
+        gap: 10px;
+        border: none;
+        width: calc(100% - 6px);
+        text-align: left;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .navbar-gov-dropdown-item i {
+        width: 20px;
+        text-align: center;
+        margin-right: 0;
+    }
+
+    .navbar-gov-dropdown-item span {
+        flex: 1;
+    }
+
+    .navbar-gov-dropdown-item:hover {
+        background: rgba(212, 175, 55, 0.2);
+        color: #d4af37;
+        padding-left: 18px;
+    }
+
+    .navbar-gov-dropdown-item.logout {
+        color: #ff6b6b;
+    }
+
+    .navbar-gov-dropdown-item.logout:hover {
+        color: #ff5252;
+    }
+
+    .navbar-gov-divider {
+        height: 1px;
+        background: rgba(212, 175, 55, 0.2);
+        margin: 6px 3px;
+    }
+}
+
+@media (max-width: 576px) {
+    .navbar-gov-brand span {
+        font-size: 1rem;
+    }
+
+    .navbar-gov-logo {
+        width: 28px;
+        height: 28px;
+        font-size: 1rem;
+    }
+
+    .navbar-gov-menu {
+        background: #0a1628;
+        width: 260px;
+    }
+    
+    .navbar-gov-link {
+        font-size: 0.9rem;
+        min-height: 46px !important;
+        height: auto !important;
+    }
+
+    .navbar-gov-user-btn {
+        height: auto !important;
+        min-height: 52px !important;
+    }
+
+    .navbar-gov-dropdown-item {
+        font-size: 0.875rem;
+        min-height: 44px;
+    }
+} 
 
         /* THÈME SOMBRE */
         [data-theme="dark"] .navbar-gov {
@@ -430,6 +635,9 @@ require_once __DIR__ . '/session.php';
             background: transparent;
         }
     </style>
+
+    <!-- CSS Responsive Mobile pour Tableaux -->
+    <link rel="stylesheet" href="<?php echo $base_url; ?>/css/table-responsive-mobile.css">
 </head>
 <body>
 
@@ -513,6 +721,13 @@ require_once __DIR__ . '/session.php';
                             <i class="fas fa-book-open"></i>
                             <span>Guide d'utilisation</span>
                         </a>
+                        <?php if (isset($_SESSION['role']) && $_SESSION['role'] === 'admin'): ?>
+                        <div class="navbar-gov-divider"></div>
+                        <a href="<?php echo $base_url; ?>/admin_audit_logs" class="navbar-gov-dropdown-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Logs d'audit</span>
+                        </a>
+                        <?php endif; ?>
                         <div class="navbar-gov-divider"></div>
                         <a href="#" class="navbar-gov-dropdown-item" onclick="toggleTheme(); return false;">
                             <i id="theme-toggle-icon" class="fas fa-moon"></i>
@@ -563,8 +778,31 @@ document.addEventListener('DOMContentLoaded', function() {
     if (toggle && menu) {
         toggle.addEventListener('click', function() {
             menu.classList.toggle('show');
+            // Fermer le dropdown du profil quand on ouvre le menu
+            if (userDropdown) {
+                userDropdown.classList.remove('show');
+                if (userBtn) userBtn.setAttribute('aria-expanded', 'false');
+                // Remove profile-open class
+                navbar.classList.remove('profile-open');
+            }
         });
     }
+
+    // Close menu when clicking on a link (mobile)
+    const menuLinks = document.querySelectorAll('.navbar-gov-menu .navbar-gov-link');
+    menuLinks.forEach(link => {
+        link.addEventListener('click', function() {
+            if (menu && menu.classList.contains('show')) {
+                menu.classList.remove('show');
+            }
+            // Close profile dropdown if open
+            if (userDropdown && userDropdown.classList.contains('show')) {
+                userDropdown.classList.remove('show');
+                if (userBtn) userBtn.setAttribute('aria-expanded', 'false');
+                navbar.classList.remove('profile-open');
+            }
+        });
+    });
 
     // User dropdown
     if (userBtn && userDropdown) {
@@ -572,6 +810,8 @@ document.addEventListener('DOMContentLoaded', function() {
             e.stopPropagation();
             userDropdown.classList.toggle('show');
             userBtn.setAttribute('aria-expanded', userDropdown.classList.contains('show'));
+            // Toggle profile-open class
+            navbar.classList.toggle('profile-open');
         });
     }
 
@@ -580,6 +820,8 @@ document.addEventListener('DOMContentLoaded', function() {
         if (userDropdown && !e.target.closest('.navbar-gov-user')) {
             userDropdown.classList.remove('show');
             if (userBtn) userBtn.setAttribute('aria-expanded', 'false');
+            // Remove profile-open class
+            navbar.classList.remove('profile-open');
         }
     });
 

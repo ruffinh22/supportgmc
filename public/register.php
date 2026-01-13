@@ -122,320 +122,239 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
 ?>
 
 <style>
-    body {
-        background: white;
-        min-height: 100vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
+/* RESET ET BASE */
+* {
+    box-sizing: border-box;
+}
 
-    .auth-container {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        min-height: calc(100vh - 80px);
-        padding: 8px;
-        background: linear-gradient(135deg, #f5f7fa 0%, #f0f2f5 100%);
-        padding-top: 60px;
+body {
+    background: linear-gradient(135deg, #f5f7fa 0%, #f0f2f5 100%);
+    min-height: 100vh;
+    margin: 0;
+    padding: 50px 20px 20px 20px; /* padding-top pour navbar, padding horizontal pour espacement */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    box-sizing: border-box;
+}
+
+/* CONTENEUR PRINCIPAL */
+.auth-container {
+    width: 100%;
+    max-width: 420px; /* Un peu plus large pour le formulaire d'inscription */
+    margin: 0 auto; /* centrage horizontal */
+    display: flex;
+    justify-content: center;
+}
+
+/* CARTE PRINCIPALE */
+.auth-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* EN-TÊTE */
+.auth-header {
+    background: linear-gradient(135deg, #003366 0%, #4D6F8F 100%);
+    padding: 20px;
+    text-align: center;
+    color: white;
+}
+
+.auth-header h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0 0 5px 0;
+    letter-spacing: -0.5px;
+}
+
+.auth-header p {
+    margin: 0;
+    opacity: 0.9;
+    font-size: 0.9rem;
+    font-weight: 400;
+}
+
+/* CORPS */
+.auth-body {
+    padding: 25px;
+}
+
+/* ALERTES */
+.alert {
+    border-radius: 8px;
+    border: none;
+    margin-bottom: 15px;
+    padding: 12px 15px;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.alert-success {
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.1) 0%, rgba(22, 163, 74, 0.1) 100%);
+    border-left: 4px solid #16a34a;
+    color: #15803d;
+}
+
+.alert-danger {
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.1) 0%, rgba(220, 38, 38, 0.1) 100%);
+    border-left: 4px solid #dc2626;
+    color: #dc2626;
+}
+
+/* FORMULAIRE */
+.form-label {
+    font-weight: 600;
+    color: #374151;
+    font-size: 0.875rem;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.form-control, .form-select {
+    border: 2px solid #e5e7eb !important;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    background: white !important;
+    margin-bottom: 4px;
+    box-shadow: none !important;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #003366 !important;
+    box-shadow: 0 0 0 3px rgba(0, 51, 102, 0.1) !important;
+    background: white !important;
+    outline: none !important;
+}
+
+.form-control.is-invalid, .form-select.is-invalid {
+    border-color: #ef4444 !important;
+    box-shadow: none !important;
+}
+
+.form-control.is-invalid:focus, .form-select.is-invalid:focus {
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1) !important;
+}
+
+.invalid-feedback {
+    font-size: 0.8rem;
+    color: #dc2626;
+    margin-top: 4px;
+    font-weight: 500;
+}
+
+/* BOUTON */
+.btn {
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    padding: 12px 20px;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    width: 100%;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #003366 0%, #4D6F8F 100%);
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 15px rgba(0, 51, 102, 0.25);
+    color: white;
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+/* LIEN RETOUR */
+.text-center {
+    text-align: center !important;
+    margin-top: 15px;
+}
+
+.text-center a {
+    color: #003366;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.text-center a:hover {
+    color: #4D6F8F;
+    transform: translateX(-2px);
+}
+
+/* RESPONSIVE */
+@media (max-width: 480px) {
+    body {
+        padding: 60px 15px 20px 15px;
     }
 
     .auth-card {
-        background: white;
-        border-radius: 12px;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-        overflow: hidden;
-        max-width: 380px;
-        width: 100%;
-        animation: slideUp 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
-        transform-origin: center;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
     }
 
     .auth-header {
-        background: linear-gradient(135deg, #003366 0%, #4D6F8F 100%);
-        padding: 8px 12px;
-        text-align: center;
-        color: white;
-        position: relative;
-        overflow: hidden;
-    }
-
-    .auth-header::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: 
-            radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%),
-            radial-gradient(circle at 80% 80%, rgba(255,255,255,0.05) 0%, transparent 50%);
-        animation: bgShift 15s ease-in-out infinite;
-    }
-
-    @keyframes bgShift {
-        0%, 100% { transform: translateY(0); }
-        50% { transform: translateY(-20px); }
+        padding: 15px;
     }
 
     .auth-header h1 {
         font-size: 1.3rem;
-        font-weight: 700;
-        margin: 0 0 1px 0;
-        position: relative;
-        z-index: 1;
-        letter-spacing: -0.5px;
-    }
-
-    .auth-header p {
-        font-size: 0.75rem;
-        opacity: 0.95;
-        margin: 0;
-        position: relative;
-        z-index: 1;
-        line-height: 1.2;
-    }
-
-    .auth-header i {
-        font-size: 1.5rem;
-        margin-bottom: 2px;
-        display: block;
-        position: relative;
-        z-index: 1;
-        animation: float 3s ease-in-out infinite;
-    }
-
-    @keyframes float {
-        0%, 100% { transform: translateY(0px); }
-        50% { transform: translateY(-10px); }
     }
 
     .auth-body {
-        padding: 10px;
+        padding: 20px;
     }
+}
 
-    .form-label {
-        font-weight: 600;
-        color: #333;
-        margin-bottom: 2px;
-        font-size: 0.85rem;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-        display: flex;
-        align-items: center;
-        gap: 5px;
+/* ACCESSIBILITÉ */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
     }
+}
 
-    .form-label i {
-        color: #667eea;
-        font-size: 0.9rem;
-    }
-
-    .form-control, .form-select {
-        border: 2px solid #e9ecef;
-        border-radius: 8px;
-        padding: 6px 8px;
-        font-size: 0.85rem;
-        transition: all 0.3s ease;
-        background: white;
-        font-weight: 500;
-    }
-
-    .form-control:focus, .form-select:focus {
-        border-color: #003366;
-        box-shadow: 0 0 0 4px rgba(0, 51, 102, 0.1);
-        background: white;
-        outline: none;
-    }
-
-    .form-control.is-invalid, .form-select.is-invalid {
-        border-color: #dc3545;
-    }
-
-    .form-control.is-invalid:focus, .form-select.is-invalid:focus {
-        box-shadow: 0 0 0 4px rgba(220, 53, 69, 0.1);
-    }
-
-    .form-select option {
-        background: white;
-        color: #333;
-        font-weight: 500;
-    }
-
-    .invalid-feedback {
-        font-size: 0.75rem;
-        color: #dc3545;
-        margin-top: 3px;
-        display: block;
-        font-weight: 500;
-    }
-
-    .mb-3 {
-        margin-bottom: 5px;
-        animation: slideUp 0.6s ease-out;
-        animation-fill-mode: both;
-    }
-
-    .mb-3:nth-child(2) { animation-delay: 0.1s; }
-    .mb-3:nth-child(3) { animation-delay: 0.2s; }
-    .mb-3:nth-child(4) { animation-delay: 0.3s; }
-    .mb-3:nth-child(5) { animation-delay: 0.4s; }
-    .mb-3:nth-child(6) { animation-delay: 0.5s; }
-
-    @keyframes slideUp {
-        from {
-            opacity: 0;
-            transform: translateY(15px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-
-    .mb-4 {
-        margin-bottom: 6px;
-    }
-
-    .d-grid {
-        margin-bottom: 6px;
-        animation: slideUp 0.6s ease-out 0.6s both;
-    }
-
-    .btn {
-        border: none;
-        border-radius: 8px;
-        font-weight: 700;
-        padding: 8px 16px;
-        font-size: 0.9rem;
-        transition: all 0.3s ease;
-        text-transform: uppercase;
-        letter-spacing: 0.6px;
-        cursor: pointer;
-        position: relative;
-        overflow: hidden;
-    }
-
-    .btn::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: -100%;
-        width: 100%;
-        height: 100%;
-        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
-        transition: left 0.5s ease;
-    }
-
-    .btn:hover::before {
-        left: 100%;
-    }
-
-    .btn-danger {
-        background: linear-gradient(135deg, #003366 0%, #4D6F8F 100%);
-        color: white;
-    }
-
-    .btn-danger:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 12px 30px rgba(0, 51, 102, 0.4);
-        color: white;
-    }
-
-    .btn-danger:active {
-        transform: translateY(-1px);
-    }
-
-    .text-center {
-        margin-top: 3px;
-        padding-top: 3px;
-        animation: slideUp 0.6s ease-out 0.7s both;
-    }
-
-    .text-center p {
-        color: #666;
-        font-size: 0.75rem;
-        margin: 0;
-    }
-
-    .link-secondary {
-        color: #003366 !important;
-        text-decoration: none;
-        font-weight: 600;
-        transition: all 0.3s ease;
-        display: inline-flex;
-        align-items: center;
-        gap: 4px;
-    }
-
-    .link-secondary:hover {
-        color: #4D6F8F !important;
-        transform: translateX(3px);
-    }
-
-    .link-secondary i {
-        font-size: 0.85rem;
-    }
-
-    .alert {
-        border-radius: 10px;
-        border: none;
-        margin-bottom: 20px;
-        animation: slideDown 0.4s ease-out;
-        font-weight: 500;
-    }
-
-    @keyframes slideDown {
-        from {
-            opacity: 0;
-            transform: translateY(-10px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-
-    .alert-danger {
-        background: linear-gradient(135deg, rgba(220, 53, 69, 0.1) 0%, rgba(200, 35, 51, 0.1) 100%);
-        border-left: 4px solid #dc3545;
-        color: #721c24;
-        padding: 12px 16px;
-    }
-
-    @media (max-width: 576px) {
-        .auth-card {
-            max-width: 100%;
-            border-radius: 15px;
-        }
-
-        .auth-header {
-            padding: 30px 20px;
-        }
-
-        .auth-header h1 {
-            font-size: 1.7rem;
-        }
-
-        .auth-header i {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-        }
-
-        .auth-body {
-            padding: 25px;
-        }
-
-        .btn {
-            padding: 12px 20px;
-            font-size: 0.9rem;
-        }
-
-        .form-control, .form-select {
-            padding: 10px 12px;
-            font-size: 0.9rem;
-        }
-    }
+/* FOCUS */
+.btn:focus-visible,
+.form-control:focus-visible,
+.form-select:focus-visible,
+.text-center a:focus-visible {
+    outline: 2px solid #003366;
+    outline-offset: 2px;
+}
 </style>
 
 <div class="auth-container">
@@ -521,7 +440,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
                 </div>
 
                 <div class="d-grid mb-3">
-                    <button type="submit" class="btn btn-danger" aria-label="Créer mon compte et m'inscrire">
+                    <button type="submit" class="btn btn-primary" aria-label="Créer mon compte et m'inscrire">
                         <i class="fas fa-arrow-right me-2" aria-hidden="true"></i>Créer mon Compte
                     </button>
                 </div>

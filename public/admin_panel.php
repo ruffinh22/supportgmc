@@ -13,30 +13,10 @@ include '../includes/header.php';
 ?>
 
 <style>
-.admin-header {
-    background: linear-gradient(135deg, #0a1628 0%, #1a2642 50%, #0a1628 100%);
-    color: white;
-    padding: 3rem 0;
-    border-bottom: 3px solid #d4af37;
-    margin-bottom: 3rem;
-}
-
-.admin-header h1 {
-    font-weight: 900;
-    font-size: 2.5rem;
-    letter-spacing: 1px;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-}
-
-.admin-header p {
-    font-size: 1.1rem;
-    color: rgba(255, 255, 255, 0.85);
-    margin-top: 0.5rem;
-}
 
 .admin-card {
-    background: white;
-    border: 2px solid transparent;
+    background: white !important;
+    border: 2px solid rgba(128, 128, 128, 0.3) !important;
     border-radius: 12px;
     transition: all 0.3s ease;
     height: 100%;
@@ -70,7 +50,7 @@ include '../includes/header.php';
     width: 80px;
     height: 80px;
     margin: 0 auto 1.5rem;
-    background: linear-gradient(135deg, #0a1628 0%, #1a2642 100%);
+    background: linear-gradient(135deg, #003366 0%, #4D6F8F 100%) !important;
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -80,7 +60,7 @@ include '../includes/header.php';
 }
 
 .admin-card:hover .admin-icon {
-    background: linear-gradient(135deg, #d4af37 0%, #b8962a 100%);
+    background: linear-gradient(135deg, #4D6F8F 0%, #6B8AB8 100%) !important;
     transform: scale(1.1);
 }
 
@@ -91,13 +71,13 @@ include '../includes/header.php';
 
 .admin-card h5 {
     font-weight: 700;
-    color: #0a1628;
+    color: #0a1628 !important;
     font-size: 1.25rem;
     margin-bottom: 0.75rem;
 }
 
 .admin-card p {
-    color: #666;
+    color: #666 !important;
     font-size: 0.95rem;
     margin-bottom: 1.5rem;
     line-height: 1.6;
@@ -106,9 +86,9 @@ include '../includes/header.php';
 .admin-btn {
     display: inline-block;
     padding: 0.75rem 1.75rem;
-    background: linear-gradient(135deg, #0a1628 0%, #1a2642 100%);
+    background: linear-gradient(135deg, #003366 0%, #4D6F8F 100%) !important;
     color: white;
-    border: 2px solid #0a1628;
+    border: 2px solid #003366;
     border-radius: 6px;
     font-weight: 600;
     text-decoration: none;
@@ -117,11 +97,11 @@ include '../includes/header.php';
 }
 
 .admin-btn:hover {
-    background: linear-gradient(135deg, #d4af37 0%, #b8962a 100%);
-    border-color: #d4af37;
+    background: linear-gradient(135deg, #4D6F8F 0%, #6B8AB8 100%) !important;
+    border-color: #4D6F8F;
     color: white;
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+    box-shadow: 0 4px 12px rgba(0, 51, 102, 0.3);
 }
 
 .admin-grid {
@@ -155,15 +135,22 @@ include '../includes/header.php';
 }
 </style>
 
-<div class="admin-header">
-    <div class="container">
-        <h1><i class="fas fa-shield-alt"></i> Panneau d'Administration</h1>
-        <p>Gérez les aspects clés de votre application de support.</p>
-    </div>
-</div>
-
 <div class="container">
-    <div class="admin-grid">
+    <!-- Panneau d'administration -->
+    <div class="card border-0 shadow-lg">
+        <div class="card-header bg-gradient-primary text-white border-0" style="background: linear-gradient(135deg, #003366 0%, #4D6F8F 100%); padding: 2rem 1.5rem;">
+            <div class="d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-shield-alt fa-lg me-3" style="color: #64c8ff;"></i>
+                    <div>
+                        <h5 class="mb-0 fw-bold" style="font-size: 1.2rem; letter-spacing: 0.5px;">Panneau d'Administration</h5>
+                        <small class="opacity-75" style="font-size: 0.9rem;">Gérez les aspects clés de votre application de support.</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="admin-grid">
         <!-- Types de Tickets -->
         <div class="admin-card">
             <div class="admin-card-body">
@@ -210,6 +197,7 @@ include '../includes/header.php';
                 <p>Configurez les différents modèles de Cahier des charges.</p>
                 <a href="templates.php" class="admin-btn">Gérer les modèles</a>
             </div>
+        </div>
         </div>
     </div>
 </div>

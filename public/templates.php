@@ -34,8 +34,9 @@ $templates = mysqli_fetch_all($result, MYSQLI_ASSOC);
             </div>
         </div>
         <div class="card-body">
-            <div class="table-responsive">
-                <table class="table table-hover align-middle table-sm" style="max-width: 1200px; font-size: 0.875rem;">
+            <div class="table-responsive-wrapper">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle table-sm" style="max-width: 1200px; font-size: 0.875rem;">
                     <thead class="table-dark">
                         <tr>
                             <th>Nom du Modèle</th>

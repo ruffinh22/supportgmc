@@ -126,20 +126,199 @@ function get_project_priority_badge($priority) {
 include '../includes/header.php';
 ?>
 
+<style>
+/* HEADER MODERNE */
+.page-header-modern {
+    background: linear-gradient(135deg, #003366 0%, #4D6F8F 100%);
+    color: white;
+    padding: 2rem 0;
+    margin-bottom: 2rem;
+    border-bottom: 3px solid #d4af37;
+}
+
+.page-header-modern h1 {
+    font-weight: 900;
+    font-size: 2.2rem;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    margin-bottom: 0.5rem;
+}
+
+.page-header-modern .breadcrumb {
+    background: transparent;
+    padding: 0;
+    margin-bottom: 0;
+}
+
+.page-header-modern .breadcrumb-item a {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+}
+
+.page-header-modern .breadcrumb-item a:hover {
+    color: #64c8ff;
+}
+
+.page-header-modern .breadcrumb-item.active {
+    color: #64c8ff;
+}
+
+/* CARTES MODERNES */
+.card-modern {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.card-modern:hover {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+}
+
+.card-header-modern {
+    background: linear-gradient(135deg, #003366 0%, #4D6F8F 100%);
+    color: white;
+    border: none;
+    padding: 1.5rem;
+}
+
+.card-header-modern h5 {
+    margin: 0;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.card-body-modern {
+    padding: 1.5rem;
+}
+
+/* STATUTS ET BADGES */
+.status-badge {
+    padding: 0.375rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.status-brouillon { background: linear-gradient(135deg, #6c757d 0%, #495057 100%); color: white; }
+.status-en-revue { background: linear-gradient(135deg, #17a2b8 0%, #138496 100%); color: white; }
+.status-approuve { background: linear-gradient(135deg, #28a745 0%, #20c997 100%); color: white; }
+.status-archive { background: linear-gradient(135deg, #343a40 0%, #23272b 100%); color: white; }
+
+.priority-urgente { background: linear-gradient(135deg, #dc3545 0%, #e83e8c 100%); color: white; }
+.priority-haute { background: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%); color: white; }
+.priority-normale { background: linear-gradient(135deg, #17a2b8 0%, #138496 100%); color: white; }
+.priority-basse { background: linear-gradient(135deg, #6c757d 0%, #495057 100%); color: white; }
+
+/* BOUTONS MODERNES */
+.btn-modern {
+    border-radius: 8px;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.btn-modern:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .page-header-modern {
+        padding: 1.5rem 0;
+    }
+    
+    .page-header-modern h1 {
+        font-size: 1.8rem;
+    }
+}
+
+/* CONTENU SPÉCIFICATION */
+.content-container h1, .content-container h2, .content-container h3 {
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+.content-container p {
+    line-height: 1.6;
+}
+.content-container table {
+    width: 100%;
+    margin-bottom: 1rem;
+    border-collapse: collapse;
+}
+.content-container th, .content-container td {
+    border: 1px solid #dee2e6;
+    padding: .75rem;
+    vertical-align: top;
+}
+.content-container th {
+    background-color: #f8f9fa;
+}
+</style>
+
+<div class="container-fluid">
+    <!-- HEADER MODERNE -->
+    <div class="page-header-modern">
+        <div class="container-fluid">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h1><i class="fas fa-file-alt me-3"></i>Cahier des Charges</h1>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item">
+                                <a href="specifications.php">
+                                    <i class="fas fa-list me-1"></i>Cahiers des Charges
+                                </a>
+                            </li>
+                            <li class="breadcrumb-item active"><?php echo htmlspecialchars($spec['project_name']); ?></li>
+                        </ol>
+                    </nav>
+                </div>
+                <div class="col-md-6 text-end">
+                    <div class="d-flex align-items-center justify-content-end gap-3">
+                        <div class="text-white">
+                            <small class="opacity-75">Statut</small>
+                            <div class="mt-1">
+                                <span class="status-badge status-<?php echo strtolower(str_replace(' ', '-', $spec['status'])); ?>">
+                                    <?php echo htmlspecialchars($spec['status']); ?>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="text-white">
+                            <small class="opacity-75">Priorité</small>
+                            <div class="mt-1">
+                                <span class="status-badge priority-<?php echo strtolower($spec['priority'] ?? 'normale'); ?>">
+                                    <?php echo htmlspecialchars($spec['priority'] ?? 'Normale'); ?>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
 <div class="container-fluid mt-4">
 
     <?php if (isset($_SESSION['success_message'])): ?>
-        <div class="alert alert-success alert-dismissible fade show" role="alert">
-            <?php echo $_SESSION['success_message']; ?>
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        <div class="alert alert-success alert-dismissible fade show" role="alert" style="border-radius: 12px; border: none; background: linear-gradient(135deg, #28a745 0%, #20c997 100%); color: white; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);">
+            <i class="fas fa-check-circle me-2"></i><?php echo $_SESSION['success_message']; ?>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
         <?php unset($_SESSION['success_message']); ?>
     <?php endif; ?>
 
     <?php if (isset($_SESSION['error_message'])): ?>
-        <div class="alert alert-danger alert-dismissible fade show" role="alert">
-            <?php echo $_SESSION['error_message']; ?>
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        <div class="alert alert-danger alert-dismissible fade show" role="alert" style="border-radius: 12px; border: none; background: linear-gradient(135deg, #dc3545 0%, #e83e8c 100%); color: white; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);">
+            <i class="fas fa-exclamation-triangle me-2"></i><?php echo $_SESSION['error_message']; ?>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
         <?php unset($_SESSION['error_message']); ?>
     <?php endif; ?>
@@ -152,19 +331,16 @@ include '../includes/header.php';
         <div class="col-lg-4">
             <div class="row g-2">
                 <div class="col-6">
-                    <a href="specifications.php" class="btn btn-outline-secondary w-100 btn-sm"><i class="fas fa-arrow-left me-1"></i>Retour</a>
+                    <a href="specification_export_pdf.php?id=<?= $spec_id ?>" class="btn btn-modern w-100 btn-sm" style="background: linear-gradient(135deg, #dc3545 0%, #e83e8c 100%); color: white;" target="_blank"><i class="fas fa-file-pdf me-1"></i>PDF</a>
                 </div>
                 <div class="col-6">
-                    <a href="specification_export_pdf.php?id=<?= $spec_id ?>" class="btn btn-success w-100 btn-sm" target="_blank"><i class="fas fa-file-pdf me-1"></i>PDF</a>
+                    <a href="specification_share_email.php?id=<?= $spec_id ?>" class="btn btn-modern w-100 btn-sm" style="background: linear-gradient(135deg, #003366 0%, #4D6F8F 100%); color: white;" onclick="return confirm('Êtes-vous sûr de vouloir envoyer ce cahier des charges par e-mail aux collaborateurs et au créateur du projet ?');"><i class="fas fa-envelope me-1"></i>Email</a>
                 </div>
                 <div class="col-6">
-                    <a href="specification_share_email.php?id=<?= $spec_id ?>" class="btn btn-primary w-100 btn-sm" onclick="return confirm('Êtes-vous sûr de vouloir envoyer ce cahier des charges par e-mail aux collaborateurs et au créateur du projet ?');"><i class="fas fa-envelope me-1"></i>Email</a>
+                    <a href="task_create.php?specification_id=<?= $spec_id ?>" class="btn btn-modern w-100 btn-sm" style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%); color: white;"><i class="fas fa-plus me-1"></i>Tâche</a>
                 </div>
                 <div class="col-6">
-                    <a href="task_create.php?specification_id=<?= $spec_id ?>" class="btn btn-info w-100 btn-sm"><i class="fas fa-plus me-1"></i>Tâche</a>
-                </div>
-                <div class="col-12">
-                    <a href="specification_edit.php?id=<?= $spec_id ?>" class="btn btn-danger w-100 btn-sm"><i class="fas fa-edit me-1"></i>Modifier</a>
+                    <a href="specification_edit.php?id=<?= $spec_id ?>" class="btn btn-modern w-100 btn-sm" style="background: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%); color: white;"><i class="fas fa-edit me-1"></i>Modifier</a>
                 </div>
             </div>
         </div>
@@ -172,41 +348,44 @@ include '../includes/header.php';
 
     <div class="row">
         <div class="col-lg-9">
-            <div class="card">
-                <div class="card-body content-container p-4 p-md-5">
+            <div class="card-modern">
+                <div class="card-header-modern">
+                    <h5><i class="fas fa-file-alt me-2"></i>Contenu du Cahier des Charges</h5>
+                </div>
+                <div class="card-body-modern content-container p-4 p-md-5">
                     <?= $spec['content'] // Le contenu est du HTML, donc pas d'échappement ici ?>
                 </div>
             </div>
         </div>
         <div class="col-lg-3">
-            <div class="card">
-                <div class="card-header">
-                    <h5 class="card-title mb-0"><i class="fas fa-info-circle me-2"></i>Détails</h5>
+            <div class="card-modern">
+                <div class="card-header-modern">
+                    <h5><i class="fas fa-info-circle me-2"></i>Détails</h5>
                 </div>
-                <div class="card-body">
+                <div class="card-body-modern">
                      <ul class="list-group list-group-flush">
-                         <li class="list-group-item d-flex justify-content-between align-items-center"><strong>Statut</strong> <?= get_status_badge($spec['status']) ?></li>
-                         <li class="list-group-item d-flex justify-content-between align-items-center"><strong>Priorité</strong> <?= get_project_priority_badge($spec['priority'] ?? 'Moyenne') ?></li>
-                         <li class="list-group-item"><strong>Version</strong><br><?= htmlspecialchars($spec['version']) ?></li>
-                         <li class="list-group-item"><strong>Demandeur</strong><br><?= htmlspecialchars($spec['created_by_username']) ?></li>
-                         <li class="list-group-item"><strong>Demandé le</strong><br><?= date('d/m/Y à H:i', strtotime($spec['created_at'])) ?></li>
+                         <li class="list-group-item d-flex justify-content-between align-items-center px-0"><strong>Statut</strong> <span class="status-badge status-<?php echo strtolower(str_replace(' ', '-', $spec['status'])); ?>"><?php echo htmlspecialchars($spec['status']); ?></span></li>
+                         <li class="list-group-item d-flex justify-content-between align-items-center px-0"><strong>Priorité</strong> <span class="status-badge priority-<?php echo strtolower($spec['priority'] ?? 'normale'); ?>"><?php echo htmlspecialchars($spec['priority'] ?? 'Normale'); ?></span></li>
+                         <li class="list-group-item px-0"><strong>Version</strong><br><?php echo htmlspecialchars($spec['version']); ?></li>
+                         <li class="list-group-item px-0"><strong>Demandeur</strong><br><?php echo htmlspecialchars($spec['created_by_username']); ?></li>
+                         <li class="list-group-item px-0"><strong>Demandé le</strong><br><?php echo date('d/m/Y à H:i', strtotime($spec['created_at'])); ?></li>
                          <?php if ($spec['last_modified_by_username']): ?>
-                            <li class="list-group-item"><strong>Modifié par</strong><br><?= htmlspecialchars($spec['last_modified_by_username']) ?></li>
-                            <li class="list-group-item"><strong>Modifié le</strong><br><?= date('d/m/Y à H:i', strtotime($spec['updated_at'])) ?></li>
+                            <li class="list-group-item px-0"><strong>Modifié par</strong><br><?php echo htmlspecialchars($spec['last_modified_by_username']); ?></li>
+                            <li class="list-group-item px-0"><strong>Modifié le</strong><br><?php echo date('d/m/Y à H:i', strtotime($spec['updated_at'])); ?></li>
                          <?php endif; ?>
-                         <li class="list-group-item"><strong>Client</strong><br><?= htmlspecialchars($spec['client_name']) ?></li>
-                         <li class="list-group-item"><strong>Service</strong><br><?= htmlspecialchars($spec['service_name'] ?? 'Non défini') ?></li>
-                         <li class="list-group-item"><strong>Budget Estimé</strong><br><strong><?= $spec['budget_estimation'] ? number_format($spec['budget_estimation'], 2, ',', ' ') . ' €' : 'Non défini' ?></strong></li>
+                         <li class="list-group-item px-0"><strong>Client</strong><br><?php echo htmlspecialchars($spec['client_name']); ?></li>
+                         <li class="list-group-item px-0"><strong>Service</strong><br><?php echo htmlspecialchars($spec['service_name'] ?? 'Non défini'); ?></li>
+                         <li class="list-group-item px-0"><strong>Budget Estimé</strong><br><strong><?php echo $spec['budget_estimation'] ? number_format($spec['budget_estimation'], 2, ',', ' ') . ' €' : 'Non défini'; ?></strong></li>
                      </ul>
                 </div>
             </div>
 
             <!-- Section Collaborateurs -->
-            <div class="card mt-4">
-                <div class="card-header">
-                    <h5 class="card-title mb-0"><i class="fas fa-users me-2"></i>Collaborateurs</h5>
+            <div class="card-modern mt-4">
+                <div class="card-header-modern">
+                    <h5><i class="fas fa-users me-2"></i>Collaborateurs</h5>
                 </div>
-                <div class="card-body">
+                <div class="card-body-modern">
                     <?php if (!empty($stakeholders)):
                         echo '<ul class="list-group list-group-flush">';
                         foreach ($stakeholders as $stakeholder) {
@@ -220,11 +399,11 @@ include '../includes/header.php';
             </div>
 
             <!-- Section Historique des modifications -->
-            <div class="card mt-4">
-                <div class="card-header bg-light">
-                    <h5 class="mb-0"><i class="fas fa-history me-2"></i>Historique des Modifications</h5>
+            <div class="card-modern mt-4">
+                <div class="card-header-modern">
+                    <h5><i class="fas fa-history me-2"></i>Historique des Modifications</h5>
                 </div>
-                <div class="card-body" style="max-height: 400px; overflow-y: auto;">
+                <div class="card-body-modern" style="max-height: 400px; overflow-y: auto;">
                     <?php if ($history_result && mysqli_num_rows($history_result) > 0): ?>
                         <ul class="list-group list-group-flush">
                             <?php while ($history = mysqli_fetch_assoc($history_result)): ?>
@@ -233,7 +412,7 @@ include '../includes/header.php';
                                         <p class="mb-1">
                                             <?= htmlspecialchars($history['changes_summary']) ?>
                                         </p>
-                                        <span class="badge bg-light text-dark ms-2">v<?= htmlspecialchars($history['version']) ?></span>
+                                        <span class="status-badge status-brouillon ms-2">v<?= htmlspecialchars($history['version']) ?></span>
                                     </div>
                                     <small class="text-muted">
                                         Par <?= htmlspecialchars($history['changed_by_username']) ?> • <?= date('d/m/Y à H:i', strtotime($history['changed_at'])) ?>
@@ -252,15 +431,16 @@ include '../includes/header.php';
     <!-- Section Tâches (Restyled) -->
     <div class="row mt-4">
         <div class="col-12">
-            <div class="card">
-                <div class="card-header d-flex justify-content-between align-items-center">
-                    <h5 class="card-title mb-0"><i class="fas fa-tasks me-2"></i>Tâches Associées</h5>
-                    <span class="badge bg-primary rounded-pill"><?= count($tasks) ?></span>
+            <div class="card-modern">
+                <div class="card-header-modern d-flex justify-content-between align-items-center">
+                    <h5><i class="fas fa-tasks me-2"></i>Tâches Associées</h5>
+                    <span class="status-badge status-en-revue"><?php echo count($tasks); ?></span>
                 </div>
-                <div class="card-body p-0">
+                <div class="card-body-modern p-0">
                     <?php if (!empty($tasks)): ?>
-                        <div class="table-responsive">
-                            <table class="table table-hover align-middle mb-0 table-sm" style="max-width: 1200px; font-size: 0.875rem;">
+                        <div class="table-responsive-wrapper">
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0 table-sm" style="max-width: 1200px; font-size: 0.875rem;">
                                 <thead class="table-light">
                                     <tr>
                                         <th scope="col" class="ps-3">Titre</th>
@@ -275,12 +455,12 @@ include '../includes/header.php';
                                     <?php foreach ($tasks as $task): ?>
                                     <tr>
                                         <td class="ps-3">
-                                            <div class="fw-bold"><?= htmlspecialchars($task['title']) ?></div>
-                                            <small class="text-muted">#<?= $task['id'] ?></small>
+                                            <div class="fw-bold"><?php echo htmlspecialchars($task['title']); ?></div>
+                                            <small class="text-muted">#<?php echo $task['id']; ?></small>
                                         </td>
-                                        <td class="text-center"><?= get_status_badge($task['status']) ?></td>
-                                        <td class="text-center d-none d-xl-table-cell"><?= get_priority_badge($task['priority']) ?></td>
-                                        <td class="d-none d-lg-table-cell"><?= htmlspecialchars($task['assigned_to_username'] ?? 'Non assigné') ?></td>
+                                        <td class="text-center"><?php echo get_status_badge($task['status']); ?></td>
+                                        <td class="text-center d-none d-xl-table-cell"><?php echo get_priority_badge($task['priority']); ?></td>
+                                        <td class="d-none d-lg-table-cell"><?php echo htmlspecialchars($task['assigned_to_username'] ?? 'Non assigné'); ?></td>
                                         <td class="d-none d-lg-table-cell">
                                             <?php 
                                             if (!empty($task['due_date'])) {
@@ -302,7 +482,7 @@ include '../includes/header.php';
                                             ?>
                                         </td>
                                         <td class="text-end pe-3">
-                                            <a href="task_edit.php?id=<?= $task['id'] ?>" class="btn btn-sm btn-light border" title="Voir la tâche">
+                                            <a href="task_edit.php?id=<?php echo $task['id']; ?>" class="btn btn-modern btn-sm" style="background: linear-gradient(135deg, #003366 0%, #4D6F8F 100%); color: white;" title="Voir la tâche">
                                                 <i class="fas fa-chevron-right"></i>
                                             </a>
                                         </td>

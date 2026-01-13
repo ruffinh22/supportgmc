@@ -165,159 +165,357 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 include '../includes/header.php'; ?>
 
-<div class="container-fluid mt-4">
+<style>
+    .task-edit-container {
+        padding: 30px 0;
+        background: linear-gradient(135deg, #f5f7fa 0%, #f0f2f5 100%);
+        min-height: calc(100vh - 100px);
+    }
+
+    .task-edit-header {
+        background: white;
+        border-radius: 12px;
+        padding: 25px;
+        margin-bottom: 25px;
+        box-shadow: 0 2px 12px rgba(0, 51, 102, 0.08);
+        border-left: 5px solid #003366;
+    }
+
+    .task-edit-header h2 {
+        color: #003366;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .task-card {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 2px 12px rgba(0, 51, 102, 0.08);
+        margin-bottom: 25px;
+        overflow: hidden;
+        border: 1px solid rgba(0, 51, 102, 0.05);
+    }
+
+    .task-card .card-header {
+        background: linear-gradient(135deg, #003366 0%, #4D6F8F 100%);
+        color: white;
+        padding: 18px 20px;
+        border: none;
+    }
+
+    .task-card .card-header h5 {
+        margin: 0;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+    }
+
+    .task-card .card-body {
+        padding: 25px;
+    }
+
+    .form-label {
+        color: #333;
+        font-weight: 600;
+        margin-bottom: 10px;
+    }
+
+    .form-control,
+    .form-select {
+        border: 2px solid #e9ecef;
+        border-radius: 8px;
+        padding: 12px 14px;
+        transition: all 0.3s ease;
+        font-size: 0.95rem;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: #003366;
+        box-shadow: 0 0 0 3px rgba(0, 51, 102, 0.1);
+        background-color: white;
+    }
+
+    .form-control::placeholder {
+        color: #999;
+    }
+
+    .btn-action {
+        padding: 12px 24px;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        border: none;
+    }
+
+    .btn-save {
+        background: linear-gradient(135deg, #059669 0%, #047857 100%);
+        color: white;
+    }
+
+    .btn-save:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(5, 150, 105, 0.25);
+        color: white;
+    }
+
+    .btn-cancel {
+        background: white;
+        color: #003366;
+        border: 2px solid #003366;
+    }
+
+    .btn-cancel:hover {
+        background: #003366;
+        color: white;
+        transform: translateX(-3px);
+    }
+
+    .alert {
+        border-radius: 8px;
+        border: 2px solid;
+        padding: 15px 20px;
+    }
+
+    .alert-danger {
+        background: #FEE;
+        border-color: #DC3545;
+        color: #721C24;
+    }
+
+    .alert-success {
+        background: #D4EDDA;
+        border-color: #28A745;
+        color: #155724;
+    }
+
+    .attachment-item {
+        padding: 12px;
+        border-radius: 8px;
+        background: #f9f9f9;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        transition: all 0.3s ease;
+    }
+
+    .attachment-item:hover {
+        background: #f0f2f5;
+        transform: translateX(5px);
+    }
+
+    .attachment-item a {
+        color: #003366;
+        text-decoration: none;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .form-check-input {
+        width: 1.25rem;
+        height: 1.25rem;
+        margin-top: 0.3rem;
+        border: 2px solid #e9ecef;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .form-check-input:checked {
+        background-color: #003366;
+        border-color: #003366;
+    }
+
+    .form-check-input:focus {
+        box-shadow: 0 0 0 3px rgba(0, 51, 102, 0.1);
+    }
+
+    @media (max-width: 768px) {
+        .task-edit-container {
+            padding: 15px;
+        }
+
+        .task-edit-header {
+            padding: 15px;
+        }
+
+        .task-card .card-body {
+            padding: 15px;
+        }
+    }
+</style>
+
+<div class="task-edit-container">
     <form method="post" enctype="multipart/form-data">
-        <!-- Page Header -->
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <div>
-                <h1 class="h3 mb-0">
-                    <i class="fas fa-edit me-2 text-primary"></i>Éditer la Tâche
-                </h1>
-                <nav aria-label="breadcrumb">
-                    <ol class="breadcrumb bg-transparent p-0 mb-0">
-                        <li class="breadcrumb-item"><a href="tasks.php">Tâches</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">#<?= $task['id'] ?></li>
-                    </ol>
-                </nav>
-            </div>
-            <div>
-                <button type="submit" class="btn btn-primary px-4"><i class="fas fa-save me-2"></i>Enregistrer</button>
-            </div>
-        </div>
-
-        <!-- Alerts -->
-        <?php if(!empty($errors)):
-            echo '<div class="alert alert-danger"><strong>Erreur !</strong><ul class="mb-0">';
-            foreach($errors as $error) {
-                echo '<li>' . $error . '</li>';
-            }
-            echo '</ul></div>';
-        endif; ?>
-        <?php if(isset($_GET['msg']) && $_GET['msg'] == 'success'): ?>
-            <div class="alert alert-success alert-dismissible fade show" role="alert">
-                <i class="fas fa-check-circle me-2"></i>Tâche mise à jour avec succès !
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-            </div>
-        <?php endif; ?>
-
-        <div class="row">
-            <!-- Left Column -->
-            <div class="col-lg-8">
-                <!-- Main Task Info Card -->
-                <div class="card shadow-sm mb-4">
-                    <div class="card-body p-4">
-                        <div class="mb-4">
-                            <label for="title" class="form-label fs-5">Titre de la tâche</label>
-                            <input type="text" id="title" name="title" class="form-control form-control-lg" value="<?= htmlspecialchars($_POST['title'] ?? $task['title']) ?>" required>
-                        </div>
-                        <div>
-                            <label for="description" class="form-label">Description</label>
-                            <textarea id="description" name="description" class="form-control" rows="8"><?= htmlspecialchars($_POST['description'] ?? $task['description']) ?></textarea>
-                        </div>
+        <div class="container">
+            <!-- Page Header -->
+            <div class="task-edit-header">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <h2><i class="fas fa-edit me-2"></i>Modifier Tâche #<?= $task['id'] ?></h2>
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb" style="background: transparent; padding: 0; margin: 0;">
+                                <li class="breadcrumb-item"><a href="tasks.php">Mes tâches</a></li>
+                                <li class="breadcrumb-item"><a href="task_view.php?id=<?= $task['id'] ?>">Détail tâche</a></li>
+                                <li class="breadcrumb-item active">Édition</li>
+                            </ol>
+                        </nav>
                     </div>
-                </div>
-
-                <!-- Attachments Card -->
-                <div class="card shadow-sm">
-                    <div class="card-header">
-                        <h5 class="card-title mb-0"><i class="fas fa-paperclip me-2"></i>Pièces Jointes</h5>
-                    </div>
-                    <div class="card-body">
-                        <?php if($attachments): ?>
-                            <ul class="list-group list-group-flush mb-3">
-                                <?php foreach($attachments as $att): ?>
-                                    <li class="list-group-item d-flex justify-content-between align-items-center px-0">
-                                        <a href="<?= str_replace('..','',$att['filepath']) ?>" target="_blank" class="text-decoration-none">
-                                            <i class="fas fa-file-alt me-2 text-secondary"></i><?= htmlspecialchars($att['filename']) ?>
-                                        </a>
-                                        <span class="text-muted small">Ajouté le <?= date('d/m/Y', strtotime($att['uploaded_at'])) ?></span>
-                                    </li>
-                                <?php endforeach; ?>
-                            </ul>
-                        <?php else: ?>
-                            <p class="text-muted">Aucune pièce jointe pour le moment.</p>
-                        <?php endif; ?>
-                        <label for="attachments" class="form-label">Ajouter de nouvelles pièces jointes</label>
-                        <input type="file" id="attachments" name="attachments[]" class="form-control" multiple>
+                    <div class="d-flex gap-2">
+                        <a href="task_view.php?id=<?= $task['id'] ?>" class="btn btn-danger" style="background: linear-gradient(135deg, #DC3545 0%, #c82333 100%);">
+                            <i class="fas fa-times me-2"></i>Annuler
+                        </a>
+                        <button type="submit" class="btn btn-action btn-save">
+                            <i class="fas fa-save me-2"></i>Enregistrer
+                        </button>
                     </div>
                 </div>
             </div>
 
-            <!-- Right Column -->
-            <div class="col-lg-4">
-                <!-- Details Card -->
-                <div class="card shadow-sm mb-4">
-                    <div class="card-header">
-                        <h5 class="card-title mb-0"><i class="fas fa-cogs me-2"></i>Propriétés</h5>
-                    </div>
-                    <div class="card-body">
-                        <div class="mb-3">
-                            <label for="status" class="form-label">Statut</label>
-                            <select id="status" name="status" class="form-select">
-                                <?php $statuts = ['À faire','En cours','En attente','Terminé','Annulé']; foreach($statuts as $s): ?>
-                                    <option value="<?= $s ?>" <?= (($s == ($_POST['status'] ?? $task['status']))?'selected':'') ?>><?= $s ?></option>
-                                <?php endforeach; ?>
-                            </select>
-                        </div>
-                        <div class="mb-3">
-                            <label for="priority" class="form-label">Priorité</label>
-                            <select id="priority" name="priority" class="form-select">
-                                <?php $priorites = ['Basse','Normale','Haute','Urgente']; foreach($priorites as $p): ?>
-                                    <option value="<?= $p ?>" <?= (($p == ($_POST['priority'] ?? $task['priority']))?'selected':'') ?>><?= $p ?></option>
-                                <?php endforeach; ?>
-                            </select>
-                        </div>
-                        <div class="mb-3">
-                            <label for="assigned_to" class="form-label">Responsable</label>
-                            <select id="assigned_to" name="assigned_to" class="form-select">
-                                <option value="">Non assigné</option>
-                                <?php mysqli_data_seek($users, 0); while($u = mysqli_fetch_assoc($users)): ?>
-                                    <option value="<?= $u['id'] ?>" <?= (($_POST['assigned_to'] ?? $task['assigned_to']) == $u['id']) ? 'selected' : '' ?>><?= htmlspecialchars($u['username']) ?></option>
-                                <?php endwhile; ?>
-                            </select>
-                        </div>
-                        <div>
-                            <label for="due_date" class="form-label">Date d'échéance</label>
-                            <input type="date" id="due_date" name="due_date" class="form-control" value="<?= htmlspecialchars($_POST['due_date'] ?? (($task['due_date'] && strtotime($task['due_date']) > 0) ? date('Y-m-d', strtotime($task['due_date'])) : '')) ?>">
-                        </div>
-                    </div>
+            <!-- Alerts -->
+            <?php if(!empty($errors)):
+                echo '<div class="alert alert-danger"><strong><i class="fas fa-exclamation-circle me-2"></i>Erreur !</strong><ul class="mb-0" style="margin-top: 10px;">';
+                foreach($errors as $error) {
+                    echo '<li>' . htmlspecialchars($error) . '</li>';
+                }
+                echo '</ul></div>';
+            endif; ?>
+            <?php if(isset($_GET['msg']) && $_GET['msg'] == 'success'): ?>
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <i class="fas fa-check-circle me-2"></i>Tâche mise à jour avec succès !
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                 </div>
+            <?php endif; ?>
 
-                <!-- Link Card -->
-                <div class="card shadow-sm">
-                    <div class="card-header">
-                        <h5 class="card-title mb-0"><i class="fas fa-link me-2"></i>Lien</h5>
-                    </div>
-                    <div class="card-body">
-                        <div class="mb-3">
-                            <div class="form-check form-check-inline">
-                                <input class="form-check-input" type="radio" name="link_type" id="link_type_ticket" value="ticket" <?= $linked_entity_type === 'ticket' ? 'checked' : '' ?>>
-                                <label class="form-check-label" for="link_type_ticket">Ticket</label>
+            <div class="row">
+                <!-- Left Column -->
+                <div class="col-lg-8">
+                    <!-- Main Task Info Card -->
+                    <div class="task-card">
+                        <div class="card-header">
+                            <h5><i class="fas fa-file-alt me-2"></i>Informations</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-4">
+                                <label for="title" class="form-label">Titre de la tâche</label>
+                                <input type="text" id="title" name="title" class="form-control" style="font-size: 1.1rem;" value="<?= htmlspecialchars($_POST['title'] ?? $task['title']) ?>" required>
                             </div>
-                            <div class="form-check form-check-inline">
-                                <input class="form-check-input" type="radio" name="link_type" id="link_type_spec" value="specification" <?= $linked_entity_type === 'specification' ? 'checked' : '' ?>>
-                                <label class="form-check-label" for="link_type_spec">Projet</label>
+                            <div>
+                                <label for="description" class="form-label">Description</label>
+                                <textarea id="description" name="description" class="form-control" rows="8" placeholder="Décrivez la tâche..."><?= htmlspecialchars($_POST['description'] ?? $task['description']) ?></textarea>
                             </div>
                         </div>
+                    </div>
 
-                        <div id="ticket_select_container">
-                            <label for="ticket_id" class="form-label">Ticket lié</label>
-                            <select id="ticket_id" name="ticket_id" class="form-select">
-                                <option value="">Choisir un ticket...</option>
-                                <?php mysqli_data_seek($tickets, 0); while($tk = mysqli_fetch_assoc($tickets)): ?>
-                                    <option value="<?= $tk['id'] ?>" <?= (($task['ticket_id']) == $tk['id']) ? 'selected' : '' ?>>#<?= $tk['id'] ?> - <?= htmlspecialchars($tk['title']) ?></option>
-                                <?php endwhile; ?>
-                            </select>
+                    <!-- Attachments Card -->
+                    <div class="task-card">
+                        <div class="card-header">
+                            <h5><i class="fas fa-paperclip me-2"></i>Pièces Jointes</h5>
                         </div>
+                        <div class="card-body">
+                            <?php if($attachments): ?>
+                                <div style="margin-bottom: 20px;">
+                                    <p style="font-weight: 600; color: #333; margin-bottom: 12px;">Fichiers existants:</p>
+                                    <?php foreach($attachments as $att): ?>
+                                        <div class="attachment-item">
+                                            <a href="<?= str_replace('..','',$att['filepath']) ?>" target="_blank">
+                                                <i class="fas fa-file-download"></i>
+                                                <span><?= htmlspecialchars($att['filename']) ?></span>
+                                            </a>
+                                            <small class="text-muted">
+                                                <?= date('d/m/Y', strtotime($att['uploaded_at'])) ?>
+                                            </small>
+                                        </div>
+                                    <?php endforeach; ?>
+                                </div>
+                            <?php endif; ?>
+                            <label for="attachments" class="form-label">Ajouter de nouvelles pièces jointes</label>
+                            <input type="file" id="attachments" name="attachments[]" class="form-control" multiple>
+                            <small class="text-muted d-block mt-2">
+                                <i class="fas fa-info-circle me-1"></i>Vous pouvez sélectionner plusieurs fichiers
+                            </small>
+                        </div>
+                    </div>
+                </div>
 
-                        <div id="specification_select_container" style="display: none;">
-                            <label for="specification_id" class="form-label">Projet lié</label>
-                            <select id="specification_id" name="specification_id" class="form-select">
-                                <option value="">Choisir un projet...</option>
-                                <?php mysqli_data_seek($specifications, 0); while($spec = mysqli_fetch_assoc($specifications)): ?>
-                                    <option value="<?= $spec['id'] ?>" <?= (($task['specification_id']) == $spec['id']) ? 'selected' : '' ?>><?= htmlspecialchars($spec['project_name']) ?></option>
-                                <?php endwhile; ?>
-                            </select>
+                <!-- Right Column -->
+                <div class="col-lg-4">
+                    <!-- Details Card -->
+                    <div class="task-card">
+                        <div class="card-header">
+                            <h5><i class="fas fa-cogs me-2"></i>Propriétés</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label for="status" class="form-label">Statut</label>
+                                <select id="status" name="status" class="form-select">
+                                    <?php $statuts = ['À faire','En cours','En attente','Terminé','Annulé']; foreach($statuts as $s): ?>
+                                        <option value="<?= $s ?>" <?= (($s == ($_POST['status'] ?? $task['status']))?'selected':'') ?>><?= $s ?></option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="priority" class="form-label">Priorité</label>
+                                <select id="priority" name="priority" class="form-select">
+                                    <?php $priorites = ['Basse','Normale','Haute','Urgente']; foreach($priorites as $p): ?>
+                                        <option value="<?= $p ?>" <?= (($p == ($_POST['priority'] ?? $task['priority']))?'selected':'') ?>><?= $p ?></option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="assigned_to" class="form-label">Responsable</label>
+                                <select id="assigned_to" name="assigned_to" class="form-select">
+                                    <option value="">Non assigné</option>
+                                    <?php mysqli_data_seek($users, 0); while($u = mysqli_fetch_assoc($users)): ?>
+                                        <option value="<?= $u['id'] ?>" <?= (($_POST['assigned_to'] ?? $task['assigned_to']) == $u['id']) ? 'selected' : '' ?>><?= htmlspecialchars($u['username']) ?></option>
+                                    <?php endwhile; ?>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="due_date" class="form-label">Date d'échéance</label>
+                                <input type="date" id="due_date" name="due_date" class="form-control" value="<?= htmlspecialchars($_POST['due_date'] ?? (($task['due_date'] && strtotime($task['due_date']) > 0) ? date('Y-m-d', strtotime($task['due_date'])) : '')) ?>">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Link Card -->
+                    <div class="task-card">
+                        <div class="card-header">
+                            <h5><i class="fas fa-link me-2"></i>Lien</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="link_type" id="link_type_ticket" value="ticket" <?= $linked_entity_type === 'ticket' ? 'checked' : '' ?>>
+                                    <label class="form-check-label" for="link_type_ticket">Ticket</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="link_type" id="link_type_spec" value="specification" <?= $linked_entity_type === 'specification' ? 'checked' : '' ?>>
+                                    <label class="form-check-label" for="link_type_spec">Projet</label>
+                                </div>
+                            </div>
+
+                            <div id="ticket_select_container">
+                                <label for="ticket_id" class="form-label">Ticket lié</label>
+                                <select id="ticket_id" name="ticket_id" class="form-select">
+                                    <option value="">Choisir un ticket...</option>
+                                    <?php mysqli_data_seek($tickets, 0); while($tk = mysqli_fetch_assoc($tickets)): ?>
+                                        <option value="<?= $tk['id'] ?>" <?= (($task['ticket_id']) == $tk['id']) ? 'selected' : '' ?>>#<?= $tk['id'] ?> - <?= htmlspecialchars($tk['title']) ?></option>
+                                    <?php endwhile; ?>
+                                </select>
+                            </div>
+
+                            <div id="specification_select_container" style="display: none;">
+                                <label for="specification_id" class="form-label">Projet lié</label>
+                                <select id="specification_id" name="specification_id" class="form-select">
+                                    <option value="">Choisir un projet...</option>
+                                    <?php mysqli_data_seek($specifications, 0); while($spec = mysqli_fetch_assoc($specifications)): ?>
+                                        <option value="<?= $spec['id'] ?>" <?= (($task['specification_id']) == $spec['id']) ? 'selected' : '' ?>><?= htmlspecialchars($spec['project_name']) ?></option>
+                                    <?php endwhile; ?>
+                                </select>
+                            </div>
                         </div>
                     </div>
                 </div>

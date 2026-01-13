@@ -24,6 +24,173 @@
 
 <script>
 // Bouton retour professionnel
+// ========================================
+// OPTIMISATION SCROLL TABLEAU MOBILE
+// ========================================
+
+document.addEventListener('DOMContentLoaded', function() {
+    const tableResponsive = document.querySelector('.table-responsive');
+    
+    if (tableResponsive && window.innerWidth <= 991) {
+        
+        // 1. Détecter quand l'utilisateur a scrollé
+        let scrollTimeout;
+        tableResponsive.addEventListener('scroll', function() {
+            // Ajouter classe "scrolled" après scroll
+            this.classList.add('scrolled');
+            
+            // Retirer la classe après 2 secondes d'inactivité
+            clearTimeout(scrollTimeout);
+            scrollTimeout = setTimeout(() => {
+                this.classList.remove('scrolled');
+            }, 2000);
+        });
+        
+        // 2. Auto-scroll au centre au premier chargement (optionnel)
+        setTimeout(() => {
+            if (tableResponsive.scrollLeft === 0) {
+                tableResponsive.scrollLeft = 150; // Scroll léger pour montrer qu'on peut scroller
+                setTimeout(() => {
+                    tableResponsive.scrollLeft = 0; // Retour à la position initiale
+                }, 300);
+            }
+        }, 500);
+        
+        // 3. Indicateur visuel de position de scroll
+        function updateScrollIndicator() {
+            const scrollLeft = tableResponsive.scrollLeft;
+            const scrollWidth = tableResponsive.scrollWidth;
+            const clientWidth = tableResponsive.clientWidth;
+            const scrollPercentage = (scrollLeft / (scrollWidth - clientWidth)) * 100;
+            
+            // Vous pouvez utiliser scrollPercentage pour afficher un indicateur
+            // console.log('Scroll: ' + scrollPercentage.toFixed(0) + '%');
+        }
+        
+        tableResponsive.addEventListener('scroll', updateScrollIndicator);
+        
+        // 4. Support du swipe tactile amélioré (momentum scrolling)
+        let isDown = false;
+        let startX;
+        let scrollLeftStart;
+        
+        tableResponsive.addEventListener('mousedown', (e) => {
+            isDown = true;
+            startX = e.pageX - tableResponsive.offsetLeft;
+            scrollLeftStart = tableResponsive.scrollLeft;
+            tableResponsive.style.cursor = 'grabbing';
+        });
+        
+        tableResponsive.addEventListener('mouseleave', () => {
+            isDown = false;
+            tableResponsive.style.cursor = 'grab';
+        });
+        
+        tableResponsive.addEventListener('mouseup', () => {
+            isDown = false;
+            tableResponsive.style.cursor = 'grab';
+        });
+        
+        tableResponsive.addEventListener('mousemove', (e) => {
+            if (!isDown) return;
+            e.preventDefault();
+            const x = e.pageX - tableResponsive.offsetLeft;
+            const walk = (x - startX) * 2; // Vitesse de scroll
+            tableResponsive.scrollLeft = scrollLeftStart - walk;
+        });
+        
+        // 5. Afficher un indicateur de scroll disponible
+        const showScrollHint = () => {
+            const scrollWidth = tableResponsive.scrollWidth;
+            const clientWidth = tableResponsive.clientWidth;
+            
+            if (scrollWidth > clientWidth) {
+                // Le tableau est scrollable
+                tableResponsive.style.cursor = 'grab';
+                
+                // Ajouter un attribut pour le CSS
+                tableResponsive.setAttribute('data-scrollable', 'true');
+            } else {
+                tableResponsive.setAttribute('data-scrollable', 'false');
+            }
+        };
+        
+        showScrollHint();
+        window.addEventListener('resize', showScrollHint);
+    }
+});
+
+// ========================================
+// TOOLTIP POUR TEXTES TRONQUÉS
+// ========================================
+
+document.addEventListener('DOMContentLoaded', function() {
+    if (window.innerWidth <= 991) {
+        // Ajouter des tooltips pour les textes tronqués
+        const tableCells = document.querySelectorAll('.table tbody td:nth-child(3)');
+        
+        tableCells.forEach(cell => {
+            if (cell.scrollWidth > cell.clientWidth) {
+                cell.setAttribute('title', cell.textContent.trim());
+                cell.style.cursor = 'help';
+            }
+        });
+    }
+});
+
+// ========================================
+// STICKY HEADER AU SCROLL VERTICAL
+// ========================================
+
+document.addEventListener('DOMContentLoaded', function() {
+    const table = document.querySelector('.table-responsive .table');
+    const thead = table?.querySelector('thead');
+    
+    if (thead && window.innerWidth <= 991) {
+        window.addEventListener('scroll', function() {
+            const tableTop = table.getBoundingClientRect().top;
+            
+            if (tableTop <= 60) { // 60px = hauteur navbar
+                thead.style.boxShadow = '0 2px 8px rgba(0, 0, 0, 0.15)';
+            } else {
+                thead.style.boxShadow = 'none';
+            }
+        });
+    }
+});
+
+// ========================================
+// PERFORMANCE: Lazy load des lignes
+// ========================================
+
+document.addEventListener('DOMContentLoaded', function() {
+    if (window.innerWidth <= 991) {
+        const table = document.querySelector('.table-responsive .table tbody');
+        const rows = table?.querySelectorAll('tr');
+        
+        if (rows && rows.length > 20) {
+            // Si plus de 20 lignes, charger progressivement
+            rows.forEach((row, index) => {
+                if (index > 15) {
+                    row.style.display = 'none';
+                }
+            });
+            
+            // Ajouter bouton "Voir plus"
+            const btnContainer = document.createElement('div');
+            btnContainer.className = 'text-center my-3';
+            btnContainer.innerHTML = '<button class="btn btn-outline-primary btn-sm" id="loadMoreRows"><i class="fas fa-chevron-down me-2"></i>Afficher plus</button>';
+            
+            document.querySelector('.table-responsive').after(btnContainer);
+            
+            document.getElementById('loadMoreRows')?.addEventListener('click', function() {
+                rows.forEach(row => row.style.display = '');
+                btnContainer.remove();
+            });
+        }
+    }
+});
+
 document.addEventListener('DOMContentLoaded', function() {
     const backButton = document.getElementById('backButton');
     if (backButton) {
@@ -53,13 +220,23 @@ document.addEventListener('DOMContentLoaded', function() {
 <!-- Floating Back Button -->
 <script src="<?php echo $base_url; ?>/js/floating-back-button.js"></script>
 
+<!-- JS Responsive Mobile pour Tableaux -->
+<script src="<?php echo $base_url; ?>/js/table-responsive-mobile.js"></script>
+
 </body>
 </html>
 <?php
 // Fermer la connexion à la base de données si elle existe et est ouverte.
 // C'est la meilleure pratique de le faire dans un fichier commun de pied de page.
 // Fermer la connexion uniquement si elle est ouverte et valide
-if (isset($link) && $link instanceof mysqli && !is_null($link->thread_id) && $link->thread_id > 0) {
-    mysqli_close($link);
+if (isset($link) && $link instanceof mysqli) {
+    try {
+        if (!is_null($link->thread_id) && $link->thread_id > 0) {
+            mysqli_close($link);
+        }
+    } catch (Throwable $e) {
+        // Connexion déjà fermée, ignorer l'erreur
+        error_log('Tentative de fermeture d\'une connexion MySQL déjà fermée: ' . $e->getMessage());
+    }
 }
 ?>

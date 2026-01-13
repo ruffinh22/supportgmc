@@ -120,7 +120,7 @@ include '../includes/header.php';
 
                     <div class="d-grid gap-2 mt-4">
                         <button type="submit" class="btn btn-danger">Enregistrer les modifications</button>
-                        <a href="view_ticket.php?id=<?php echo $ticket_id; ?>" class="btn btn-outline-secondary">Annuler</a>
+                        <a href="view_ticket.php?id=<?php echo $ticket_id; ?>" class="btn btn-danger">Annuler</a>
                     </div>
                 </form>
             <?php endif; ?>

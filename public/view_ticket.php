@@ -120,14 +120,328 @@ $duree_ecoulee = !empty($parts) ? implode(', ', $parts) : 'Moins d\'une seconde'
 // PHASE 3: AFFICHAGE (OUTPUT HTML)
 include '../includes/header.php';
 ?>
-<div class="container-fluid mt-4">
+
+<style>
+/* HEADER MODERNE */
+.page-header-modern {
+    background: linear-gradient(135deg, #003366 0%, #4D6F8F 100%);
+    color: white;
+    padding: 2rem 0;
+    margin-bottom: 2rem;
+    border-bottom: 3px solid #d4af37;
+}
+
+.page-header-modern h1 {
+    font-weight: 900;
+    font-size: 2.2rem;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    margin-bottom: 0.5rem;
+}
+
+.page-header-modern .breadcrumb {
+    background: transparent;
+    padding: 0;
+    margin-bottom: 0;
+}
+
+.page-header-modern .breadcrumb-item a {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+}
+
+.page-header-modern .breadcrumb-item a:hover {
+    color: #64c8ff;
+}
+
+.page-header-modern .breadcrumb-item.active {
+    color: #64c8ff;
+}
+
+/* CARTES MODERNES */
+.card-modern {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.card-modern:hover {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+}
+
+.card-header-modern {
+    background: linear-gradient(135deg, #003366 0%, #4D6F8F 100%);
+    color: white;
+    border: none;
+    padding: 1.5rem;
+}
+
+.card-header-modern h5 {
+    margin: 0;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.card-body-modern {
+    padding: 1.5rem;
+}
+
+/* STATUTS ET BADGES */
+.status-badge {
+    padding: 0.375rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.status-open { background: linear-gradient(135deg, #28a745 0%, #20c997 100%); color: white; }
+.status-in-progress { background: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%); color: white; }
+.status-closed { background: linear-gradient(135deg, #dc3545 0%, #e83e8c 100%); color: white; }
+.status-pending { background: linear-gradient(135deg, #6c757d 0%, #495057 100%); color: white; }
+
+.priority-high { background: linear-gradient(135deg, #dc3545 0%, #fd7e14 100%); color: white; }
+.priority-medium { background: linear-gradient(135deg, #ffc107 0%, #28a745 100%); color: white; }
+.priority-low { background: linear-gradient(135deg, #6c757d 0%, #20c997 100%); color: white; }
+
+/* CHAT MODERNE */
+.chat-card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+.chat-header-new {
+    background: linear-gradient(135deg, #003366 0%, #4D6F8F 100%);
+    color: white;
+    padding: 1.5rem;
+    border: none;
+}
+
+.chat-body {
+    max-height: 500px;
+    overflow-y: auto;
+    padding: 1.5rem;
+    background: #f8f9fa;
+}
+
+.chat-footer-new {
+    background: white;
+    border-top: 1px solid #dee2e6;
+    padding: 1rem 1.5rem;
+}
+
+/* MESSAGES */
+.message {
+    margin-bottom: 1rem;
+    display: flex;
+}
+
+.message-sent {
+    justify-content: flex-end;
+}
+
+.message-received {
+    justify-content: flex-start;
+}
+
+.message-bubble {
+    max-width: 70%;
+    padding: 0.75rem 1rem;
+    border-radius: 18px;
+    position: relative;
+}
+
+.message-sent .message-bubble {
+    background: linear-gradient(135deg, #003366 0%, #4D6F8F 100%);
+    color: white;
+    border-bottom-right-radius: 4px;
+}
+
+.message-received .message-bubble {
+    background: white;
+    color: #333;
+    border-bottom-left-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.message-author {
+    font-weight: 600;
+    font-size: 0.8rem;
+    margin-bottom: 0.25rem;
+    opacity: 0.8;
+}
+
+.message-text {
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.message-time {
+    font-size: 0.7rem;
+    opacity: 0.6;
+    margin-top: 0.25rem;
+}
+
+/* DETAILS TICKET */
+.ticket-details-card {
+    background: white;
+    border: 1px solid rgba(0, 51, 102, 0.1);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.ticket-details-header {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid rgba(0, 51, 102, 0.1);
+    font-weight: 600;
+    color: #003366;
+}
+
+/* BOUTONS MODERNES */
+.btn-modern {
+    border-radius: 8px;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.btn-modern:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .page-header-modern {
+        padding: 1.5rem 0;
+    }
+    
+    .page-header-modern h1 {
+        font-size: 1.8rem;
+    }
+    
+    .chat-body {
+        max-height: 400px;
+    }
+    
+    .message-bubble {
+        max-width: 85%;
+    }
+}
+</style>
+
+<!-- HEADER MODERNE -->
+<div class="page-header-modern">
+    <div class="container-fluid">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <h1><i class="fas fa-eye me-3"></i>Détails de la Demande</h1>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item">
+                            <a href="<?php echo ($_SESSION['role'] === 'client') ? 'index.php' : 'admin_dashboard.php'; ?>">
+                                <i class="fas fa-home me-1"></i>Accueil
+                            </a>
+                        </li>
+                        <li class="breadcrumb-item active">Demande #<?php echo $ticket['id']; ?></li>
+                    </ol>
+                </nav>
+            </div>
+            <div class="col-md-6 text-end">
+                <div class="d-flex align-items-center justify-content-end gap-3">
+                    <div class="text-white">
+                        <small class="opacity-75">Statut</small>
+                        <div class="mt-1">
+                            <span class="status-badge status-<?php echo strtolower(str_replace(' ', '-', $ticket['status'])); ?>">
+                                <?php echo htmlspecialchars($ticket['status']); ?>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="text-white">
+                        <small class="opacity-75">Priorité</small>
+                        <div class="mt-1">
+                            <span class="status-badge priority-<?php echo strtolower($ticket['priority']); ?>">
+                                <?php echo htmlspecialchars($ticket['priority']); ?>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid">
+    <!-- NOTIFICATION DE SUCCÈS MODERNE -->
+    <?php if(isset($_GET['update_success'])): ?>
+    <div class="alert alert-success alert-dismissible fade show card-modern" role="alert" style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%); color: white; border: none; border-radius: 12px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);">
+        <div class="d-flex align-items-center">
+            <i class="fas fa-check-circle fa-lg me-3"></i>
+            <div>
+                <strong>Mise à jour réussie !</strong>
+                <div class="mt-1">Les modifications ont été enregistrées avec succès.</div>
+            </div>
+        </div>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Fermer"></button>
+    </div>
+    <?php endif; ?>
+
+    <!-- NOTIFICATION COMMENTAIRE AJOUTÉ -->
+    <?php if(isset($_GET['comment_added'])): ?>
+    <div class="alert alert-info alert-dismissible fade show card-modern" role="alert" style="background: linear-gradient(135deg, #17a2b8 0%, #20c997 100%); color: white; border: none; border-radius: 12px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);">
+        <div class="d-flex align-items-center">
+            <i class="fas fa-comment fa-lg me-3"></i>
+            <div>
+                <strong>Commentaire ajouté !</strong>
+                <div class="mt-1">Votre message a été envoyé avec succès.</div>
+            </div>
+        </div>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Fermer"></button>
+    </div>
+    <?php endif; ?>
+
+    <!-- NOTIFICATION PIÈCE JOINTE SUPPRIMÉE -->
+    <?php if(isset($_GET['attachment_deleted'])): ?>
+    <div class="alert alert-warning alert-dismissible fade show card-modern" role="alert" style="background: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%); color: white; border: none; border-radius: 12px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);">
+        <div class="d-flex align-items-center">
+            <i class="fas fa-trash fa-lg me-3"></i>
+            <div>
+                <strong>Pièce jointe supprimée !</strong>
+                <div class="mt-1">Le fichier a été supprimé avec succès.</div>
+            </div>
+        </div>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Fermer"></button>
+    </div>
+    <?php endif; ?>
+
+    <!-- AFFICHAGE DES ERREURS -->
+    <?php if(!empty($generic_error)): ?>
+    <div class="alert alert-danger alert-dismissible fade show card-modern" role="alert" style="background: linear-gradient(135deg, #dc3545 0%, #e83e8c 100%); color: white; border: none; border-radius: 12px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);">
+        <div class="d-flex align-items-center">
+            <i class="fas fa-exclamation-triangle fa-lg me-3"></i>
+            <div>
+                <strong>Erreur !</strong>
+                <div class="mt-1"><?php echo htmlspecialchars($generic_error); ?></div>
+            </div>
+        </div>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Fermer"></button>
+    </div>
+    <?php endif; ?>
+
     <div class="row">
         <div class="col-lg-8 col-md-7 mb-4">
-            <div class="card chat-card">
-                <div class="card-header chat-header-new">
+            <div class="card-modern chat-card">
+                <div class="card-header-modern chat-header-new">
                     <div class="d-flex justify-content-between align-items-center">
                         <div class="d-flex align-items-center">
-                            <a href="<?php echo ($_SESSION['role'] === 'client') ? 'index.php' : 'admin_dashboard.php'; ?>" class="btn btn-link text-white me-2 p-0"><i class="fas fa-arrow-left fa-lg"></i></a>
                             <div>
                                 <h5 class="mb-0"><?php echo htmlspecialchars($ticket['title']); ?></h5>
                                 <span style="color: white;" class="small">Demande #<?php echo $ticket['id']; ?></span>
@@ -173,8 +487,9 @@ $related_tasks = get_related_tasks($link, $ticket_id);
 <?php if($related_tasks): ?>
 <div class="card-body" style="border-bottom: 1px solid #dee2e6;">
     <h6 class="fw-bold mb-3"><i class="fas fa-tasks me-2"></i>Tâches liées à cette demande</h6>
-    <div class="table-responsive">
-        <table class="table table-sm table-bordered align-middle mb-0" style="max-width: 1200px; font-size: 0.875rem;">
+    <div class="table-responsive-wrapper">
+        <div class="table-responsive">
+            <table class="table table-sm table-bordered align-middle mb-0" style="max-width: 1200px; font-size: 0.875rem;">
             <thead class="table-light">
                 <tr>
                     <th>Titre</th>
@@ -237,17 +552,19 @@ $related_tasks = get_related_tasks($link, $ticket_id);
                     <form action="view_ticket.php?id=<?php echo $ticket_id; ?>" method="post" class="d-flex align-items-center">
                         <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION['csrf_token']); ?>">
                         <textarea name="comment_text" class="form-control me-2" placeholder="Écrivez votre message..." required <?php if(!empty($comment_err)) echo 'autofocus'; ?> rows="1" oninput="this.style.height = ''; this.style.height = this.scrollHeight + 'px'"><?php echo htmlspecialchars($comment_text); ?></textarea>
-                        <button type="button" id="emoji-btn" class="btn btn-light me-2" aria-label="Ouvrir le sélecteur d'emojis"><i class="fa-regular fa-face-smile"></i></button>
-                        <button type="submit" name="submit_comment" class="btn btn-danger"><i class="fas fa-paper-plane"></i></button>
+                        <button type="button" id="emoji-btn" class="btn btn-modern me-2" style="background: linear-gradient(135deg, #6c757d 0%, #495057 100%); color: white;" aria-label="Ouvrir le sélecteur d'emojis"><i class="fa-regular fa-face-smile"></i></button>
+                        <button type="submit" name="submit_comment" class="btn btn-modern" style="background: linear-gradient(135deg, #003366 0%, #4D6F8F 100%); color: white;"><i class="fas fa-paper-plane"></i></button>
                     </form>
                     <?php if(!empty($comment_err)): ?><div class="text-danger small mt-1"><?php echo $comment_err; ?></div><?php endif; ?>
                 </div>
             </div>
         </div>
         <div class="col-lg-4 col-md-5">
-            <div class="card">
-                <div class="card-body">
-                    <h5 class="card-title mb-3">Détails de la Demande</h5>
+            <div class="card-modern ticket-details-card">
+                <div class="ticket-details-header">
+                    <i class="fas fa-info-circle me-2"></i>Détails de la Demande
+                </div>
+                <div class="card-body-modern">
                     <?php
                         $status_class = '';
                         switch ($ticket['status']) {
@@ -261,9 +578,9 @@ $related_tasks = get_related_tasks($link, $ticket_id);
                     ?>
                     <ul class="list-group list-group-flush">
                         <li class="list-group-item d-flex justify-content-between align-items-center px-0"><i class="fas fa-info-circle me-2 text-primary"></i>Statut <span class="badge <?php echo $status_class; ?> rounded-pill"><?php echo htmlspecialchars($ticket['status']); ?></span></li>
-                        <li class="list-group-item d-flex justify-content-between align-items-center px-0"><i class="fas fa-clock me-2 text-warning"></i>Âge du ticket <span class="badge bg-secondary rounded-pill"><?php echo htmlspecialchars($duree_ecoulee); ?></span></li>
-                        <li class="list-group-item d-flex justify-content-between align-items-center px-0"><i class="fas fa-cogs me-2 text-success"></i>Service <span class="badge bg-primary rounded-pill"><?php echo htmlspecialchars($ticket['service_name']); ?></span></li>
-                        <li class="list-group-item d-flex justify-content-between align-items-center px-0"><i class="fas fa-tag me-2 text-info"></i>Type <span class="badge bg-info rounded-pill"><?php echo htmlspecialchars($ticket['type_name'] ?? 'N/A'); ?></span></li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center px-0"><i class="fas fa-clock me-2 text-warning"></i>Âge du ticket <span class="status-badge status-pending"><?php echo htmlspecialchars($duree_ecoulee); ?></span></li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center px-0"><i class="fas fa-cogs me-2 text-success"></i>Service <span class="status-badge status-open"><?php echo htmlspecialchars($ticket['service_name']); ?></span></li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center px-0"><i class="fas fa-tag me-2 text-info"></i>Type <span class="status-badge status-in-progress"><?php echo htmlspecialchars($ticket['type_name'] ?? 'N/A'); ?></span></li>
                         <li class="list-group-item d-flex justify-content-between align-items-center px-0"><i class="fas fa-user me-2 text-muted"></i>Demandeur <span><?php echo htmlspecialchars($ticket['created_by_name']); ?></span></li>
                         <li class="list-group-item d-flex justify-content-between align-items-center px-0"><i class="fas fa-calendar-alt me-2 text-muted"></i>Date de demande <span><?php echo date('d/m/Y H:i', strtotime($ticket['created_at'])); ?></span></li>
                         <li class="list-group-item d-flex justify-content-between align-items-center px-0"><i class="fas fa-user-check me-2 text-muted"></i>Responsable <span><?php echo htmlspecialchars($ticket['assignee_name'] ?? 'Personne'); ?></span></li>
@@ -316,11 +633,11 @@ if (isset($ticket['service_id']) && isset($ticket['country_id'])) {
     <?php endforeach; ?>
 </select>
                             </div>
-                            <div class="d-grid"><button type="submit" name="update_ticket" class="btn btn-danger">Mettre à jour</button></div>
+                            <div class="d-grid"><button type="submit" name="update_ticket" class="btn btn-modern" style="background: linear-gradient(135deg, #003366 0%, #4D6F8F 100%); color: white;"><i class="fas fa-save me-1"></i>Mettre à jour</button></div>
                         </form>
                     <?php endif; ?>
                      <?php if (isset($_SESSION['id']) && $_SESSION['id'] === $ticket['created_by_id'] && $ticket['status'] === 'Nouveau'): ?>
-                        <div class="d-grid mt-3"><a href="edit_ticket.php?id=<?php echo $ticket_id; ?>" class="btn btn-outline-warning">Modifier la demande</a></div>
+                        <div class="d-grid mt-3"><a href="edit_ticket.php?id=<?php echo $ticket_id; ?>" class="btn btn-modern" style="background: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%); color: white;"><i class="fas fa-edit me-1"></i>Modifier la demande</a></div>
                     <?php endif; ?>
                 </div>
             </div>

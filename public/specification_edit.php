@@ -322,25 +322,180 @@ mysqli_stmt_execute($stmt);
 
 include '../includes/header.php';
 ?>
+
+<style>
+/* HEADER MODERNE */
+.page-header-modern {
+    background: linear-gradient(135deg, #003366 0%, #4D6F8F 100%);
+    color: white;
+    padding: 2rem 0;
+    margin-bottom: 2rem;
+    border-bottom: 3px solid #d4af37;
+}
+
+.page-header-modern h1 {
+    font-weight: 900;
+    font-size: 2.2rem;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    margin-bottom: 0.5rem;
+}
+
+.page-header-modern .breadcrumb {
+    background: transparent;
+    padding: 0;
+    margin-bottom: 0;
+}
+
+.page-header-modern .breadcrumb-item a {
+    color: rgba(255, 255 255, 0.8);
+    text-decoration: none;
+}
+
+.page-header-modern .breadcrumb-item a:hover {
+    color: #64c8ff;
+}
+
+.page-header-modern .breadcrumb-item.active {
+    color: #64c8ff;
+}
+
+/* CARTES MODERNES */
+.card-modern {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.card-modern:hover {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+}
+
+.card-header-modern {
+    background: linear-gradient(135deg, #003366 0%, #4D6F8F 100%);
+    color: white;
+    border: none;
+    padding: 1.5rem;
+}
+
+.card-header-modern h5 {
+    margin: 0;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.card-body-modern {
+    padding: 1.5rem;
+}
+
+/* BOUTONS MODERNES */
+.btn-modern {
+    border-radius: 8px;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.btn-modern:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .page-header-modern {
+        padding: 1.5rem 0;
+    }
+    
+    .page-header-modern h1 {
+        font-size: 1.8rem;
+    }
+}
+
+/* FORMULAIRE MODERNE */
+.form-control:focus {
+    border-color: #4D6F8F;
+    box-shadow: 0 0 0 0.2rem rgba(77, 111, 143, 0.25);
+}
+
+.form-select:focus {
+    border-color: #4D6F8F;
+    box-shadow: 0 0 0 0.2rem rgba(77, 111, 143, 0.25);
+}
+
+/* STATUTS ET BADGES */
+.status-badge {
+    padding: 0.375rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.status-brouillon { background: linear-gradient(135deg, #6c757d 0%, #495057 100%); color: white; }
+.status-en-revue { background: linear-gradient(135deg, #17a2b8 0%, #138496 100%); color: white; }
+.status-approuve { background: linear-gradient(135deg, #28a745 0%, #20c997 100%); color: white; }
+.status-archive { background: linear-gradient(135deg, #343a40 0%, #23272b 100%); color: white; }
+
+/* CKEDITOR */
+.ck-editor__editable_inline {
+    min-height: 400px;
+}
+</style>
+
 <!-- CKEditor 5 -->
 <script src="https://cdn.ckeditor.com/ckeditor5/35.3.2/classic/ckeditor.js"></script>
 
-<div class="container-fluid py-4">
-    <h2 class="h3 mb-4"><i class="fas fa-edit me-2"></i><?= $is_edit ? 'Modifier le' : 'Nouveau' ?> Cahier des Charges</h2>
+<div class="container-fluid">
+    <!-- HEADER MODERNE -->
+    <div class="page-header-modern">
+        <div class="container-fluid">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h1><i class="fas fa-edit me-3"></i><?php echo $is_edit ? 'Modifier le' : 'Nouveau'; ?> Cahier des Charges</h1>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item">
+                                <a href="specifications.php">
+                                    <i class="fas fa-list me-1"></i>Cahiers des Charges
+                                </a>
+                            </li>
+                            <li class="breadcrumb-item active"><?php echo $is_edit ? 'Modification' : 'Création'; ?></li>
+                        </ol>
+                    </nav>
+                </div>
+                <div class="col-md-6 text-end">
+                    <div class="d-flex align-items-center justify-content-end gap-3">
+                        <div class="text-white">
+                            <small class="opacity-75">Mode</small>
+                            <div class="mt-1">
+                                <span class="status-badge status-<?php echo $is_edit ? 'en-revue' : 'brouillon'; ?>">
+                                    <?php echo $is_edit ? 'Modification' : 'Création'; ?>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
-    <?php if (!empty($error)): ?>
-        <div class="alert alert-danger"><?= $error ?></div>
-    <?php endif; ?>
+<div class="container-fluid py-4">
 
     <form action="specification_edit.php<?= $is_edit ? '?id=' . $spec_id : '' ?>" method="post">
         <div class="row">
             <div class="col-lg-8">
                 <!-- Carte pour le contenu principal -->
-                <div class="card mb-4">
-                    <div class="card-header">
-                        <h5 class="card-title mb-0"><i class="fas fa-file-alt me-2"></i>Contenu du Cahier des Charges</h5>
+                <div class="card-modern mb-4">
+                    <div class="card-header-modern">
+                        <h5><i class="fas fa-file-alt me-2"></i>Contenu du Cahier des Charges</h5>
                     </div>
-                    <div class="card-body">
+                    <div class="card-body-modern">
                         <?php if (!$is_edit && !empty($templates)): ?>
                         <div class="row g-2 align-items-end mb-3">
                             <div class="col-sm-8">
@@ -368,11 +523,11 @@ include '../includes/header.php';
 
             <div class="col-lg-4">
                 <!-- Carte pour les informations générales -->
-                <div class="card mb-4">
-                    <div class="card-header">
-                        <h5 class="card-title mb-0"><i class="fas fa-info-circle me-2"></i>Informations Générales</h5>
+                <div class="card-modern mb-4">
+                    <div class="card-header-modern">
+                        <h5><i class="fas fa-info-circle me-2"></i>Informations Générales</h5>
                     </div>
-                    <div class="card-body">
+                    <div class="card-body-modern">
                         <div class="mb-3">
                             <label for="project_name" class="form-label">Nom du Projet <span class="text-danger">*</span></label>
                             <input type="text" class="form-control" id="project_name" name="project_name" value="<?= htmlspecialchars($spec['project_name']) ?>" required>
@@ -385,11 +540,11 @@ include '../includes/header.php';
                 </div>
 
                 <!-- Carte pour les collaborateurs -->
-                <div class="card mb-4">
-                    <div class="card-header">
-                        <h5 class="card-title mb-0"><i class="fas fa-users me-2"></i>Collaborateurs</h5>
+                <div class="card-modern mb-4">
+                    <div class="card-header-modern">
+                        <h5><i class="fas fa-users me-2"></i>Collaborateurs</h5>
                     </div>
-                    <div class="card-body">
+                    <div class="card-body-modern">
                         <div class="mb-3">
                             <input type="text" id="stakeholder-search" class="form-control" placeholder="Rechercher un collaborateur...">
                         </div>
@@ -423,11 +578,11 @@ include '../includes/header.php';
                 </div>
 
                 <!-- Carte pour les détails & budget -->
-                <div class="card mb-4">
-                    <div class="card-header">
-                        <h5 class="card-title mb-0"><i class="fas fa-cogs me-2"></i>Détails & Budget</h5>
+                <div class="card-modern mb-4">
+                    <div class="card-header-modern">
+                        <h5><i class="fas fa-cogs me-2"></i>Détails & Budget</h5>
                     </div>
-                    <div class="card-body">
+                    <div class="card-body-modern">
                         <div class="mb-3">
                             <label for="service_id" class="form-label">Service Concerné</label>
                             <select class="form-select" id="service_id" name="service_id">
@@ -450,11 +605,11 @@ include '../includes/header.php';
                 </div>
 
                 <!-- Carte pour le statut et la version -->
-                <div class="card mb-4">
-                    <div class="card-header">
-                        <h5 class="card-title mb-0"><i class="fas fa-check-circle me-2"></i>Statut & Version</h5>
+                <div class="card-modern mb-4">
+                    <div class="card-header-modern">
+                        <h5><i class="fas fa-check-circle me-2"></i>Statut & Version</h5>
                     </div>
-                    <div class="card-body">
+                    <div class="card-body-modern">
                         <div class="mb-3">
                             <label for="status" class="form-label">Statut</label>
                             <select class="form-select" id="status" name="status">
@@ -483,9 +638,9 @@ include '../includes/header.php';
                 </div>
 
                 <!-- Boutons d'action -->
-                <div class="d-flex justify-content-end">
-                    <a href="specifications.php" class="btn btn-outline-secondary me-2">Annuler</a>
-                    <button type="submit" class="btn btn-primary w-100">Sauvegarder</button>
+                <div class="d-flex justify-content-end gap-2">
+                    <a href="specifications.php" class="btn btn-modern" style="background: linear-gradient(135deg, #dc3545 0%, #e83e8c 100%); color: white;"><i class="fas fa-times me-1"></i>Annuler</a>
+                    <button type="submit" class="btn btn-modern w-100" style="background: linear-gradient(135deg, #003366 0%, #4D6F8F 100%); color: white;"><i class="fas fa-save me-1"></i>Sauvegarder</button>
                 </div>
             </div>
         </div>

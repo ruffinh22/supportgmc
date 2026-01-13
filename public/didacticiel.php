@@ -166,9 +166,6 @@ HTML;
 <body class="role-<?php echo htmlspecialchars($role); ?>">
     <header class="tuto-header">
         <div class="container">
-            <a href="<?php echo htmlspecialchars($base_path . '/' . $current_role_config['back_url']); ?>" class="btn btn-outline-secondary btn-sm">
-                <i class="fas fa-arrow-left"></i> <?php echo htmlspecialchars($current_role_config['back_text']); ?>
-            </a>
             <h1>Guide d'Utilisation</h1>
             <span class="badge text-bg-<?php echo htmlspecialchars($current_role_config['color']); ?>">
                 <?php echo htmlspecialchars(strtoupper($current_role_config['name'])); ?>

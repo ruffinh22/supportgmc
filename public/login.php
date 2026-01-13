@@ -4,7 +4,6 @@ require_once '../config/database.php';
 require_once '../includes/security_rate_limit.php';
 require_once '../includes/security_audit_log.php';
 
-// Vérifier si l'utilisateur est déjà connecté, le rediriger si c'est le cas
 if(isset($_SESSION["loggedin"]) && $_SESSION["loggedin"] === true){
     header("location: index.php");
     exit;
@@ -15,85 +14,95 @@ $username_err = $password_err = $login_err = "";
 $client_ip = get_client_ip();
 
 if($_SERVER["REQUEST_METHOD"] == "POST"){
-
-    // Vérifier le jeton CSRF
+    
+    // Vérifier CSRF
     if(!isset($_POST['csrf_token']) || !verify_csrf_token($_POST['csrf_token'])){
-        $login_err = "La vérification de sécurité a échoué. Veuillez réessayer.";
-        log_audit('LOGIN', 'users', null, null, null, 'BLOCKED', 'CSRF token invalide');
+        $login_err = "Vérification de sécurité échouée.";
+        log_audit('LOGIN', 'users', null, null, null, 'BLOCKED', 'CSRF invalide');
     } else {
-        if(empty(trim($_POST["username"]))){ $username_err = "Veuillez entrer le nom d'utilisateur."; }
-        else { $username = trim($_POST["username"]); }
+        // Validation des champs
+        $has_empty_fields = false;
+        if(empty(trim($_POST["username"])) || empty(trim($_POST["password"]))){ 
+            $has_empty_fields = true;
+            $login_err = "Veuillez remplir tous les champs."; 
+        } else { 
+            $username = trim($_POST["username"]); 
+            $password = trim($_POST["password"]); 
+        }
         
-        if(empty(trim($_POST["password"]))){ $password_err = "Veuillez entrer votre mot de passe."; }
-        else { $password = trim($_POST["password"]); }
-        
-        if(empty($username_err) && empty($password_err)){
-            // Vérifier le rate limiting AVANT de faire la requête BD
+        if(!$has_empty_fields){
+            // ✅ Vérifier le rate limiting
             $rate_limit = check_login_attempts($username, $client_ip);
             
             if (!$rate_limit['allowed']) {
+                // ❌ BLOQUÉ - NE PAS enregistrer de tentative supplémentaire
                 $login_err = $rate_limit['message'];
-                log_audit('LOGIN', 'users', null, null, null, 'BLOCKED', 'Trop de tentatives échouées');
-                // Enregistrer la tentative échouée
-                record_login_attempt($username, $client_ip, false);
+                log_audit('LOGIN', 'users', null, null, null, 'BLOCKED', 'Rate limit');
             } else {
-                $sql = "SELECT id, username, email, password, role, service_id, country_id, has_seen_tutorial FROM users WHERE username = ?";
+                // ✅ AUTORISÉ - Procéder à la vérification
+                $sql = "SELECT id, username, email, password, role, service_id, country_id, has_seen_tutorial 
+                        FROM users WHERE username = ?";
+                
                 if($stmt = mysqli_prepare($link, $sql)){
                     mysqli_stmt_bind_param($stmt, "s", $username);
+                    
                     if(mysqli_stmt_execute($stmt)){
-                    mysqli_stmt_store_result($stmt);
-                    if(mysqli_stmt_num_rows($stmt) == 1){
-                                                mysqli_stmt_bind_result($stmt, $id, $username_db, $email, $hashed_password, $role, $service_id, $country_id, $has_seen_tutorial);
-                        if(mysqli_stmt_fetch($stmt)){
-                            if(password_verify($password, $hashed_password)){
-                                // Enregistrer la tentative réussie
-                                record_login_attempt($username, $client_ip, true);
-                                log_audit('LOGIN', 'users', $id, null, null, 'SUCCESS', null);
+                        mysqli_stmt_store_result($stmt);
+                        
+                        if(mysqli_stmt_num_rows($stmt) == 1){
+                            mysqli_stmt_bind_result($stmt, $id, $username_db, $email, $hashed_password, 
+                                                    $role, $service_id, $country_id, $has_seen_tutorial);
+                            
+                            if(mysqli_stmt_fetch($stmt)){
                                 
-                                // Régénérer l'ID de session pour éviter la fixation de session.
-                                session_regenerate_id(true);
-
-                                // Définir les variables de la nouvelle session
-                                $_SESSION["loggedin"] = true;
-                                $_SESSION["id"] = $id;
-                                $_SESSION["username"] = $username_db;
-                                $_SESSION["email"] = $email;
-                                $_SESSION["role"] = $role;
-                                $_SESSION["service_id"] = $service_id;
-                                $_SESSION["country_id"] = $country_id;
-
-                                // Créer un nouveau jeton CSRF pour la nouvelle session
-                                $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
-
-                                // Vérifier si l'utilisateur a vu le tutoriel
-                                if (!$has_seen_tutorial) {
-                                    // Marquer le tutoriel comme vu
-                                    $update_sql = "UPDATE users SET has_seen_tutorial = TRUE WHERE id = ?";
-                                    if ($update_stmt = mysqli_prepare($link, $update_sql)) {
-                                        mysqli_stmt_bind_param($update_stmt, "i", $id);
-                                        mysqli_stmt_execute($update_stmt);
-                                        mysqli_stmt_close($update_stmt);
+                                if(password_verify($password, $hashed_password)){
+                                    // ✅ SUCCÈS
+                                    record_login_attempt($username, $client_ip, true);
+                                    log_audit('LOGIN', 'users', $id, null, null, 'SUCCESS', null);
+                                    
+                                    session_regenerate_id(true);
+                                    
+                                    $_SESSION["loggedin"] = true;
+                                    $_SESSION["id"] = $id;
+                                    $_SESSION["username"] = $username_db;
+                                    $_SESSION["email"] = $email;
+                                    $_SESSION["role"] = $role;
+                                    $_SESSION["service_id"] = $service_id;
+                                    $_SESSION["country_id"] = $country_id;
+                                    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+                                    
+                                    if (!$has_seen_tutorial) {
+                                        $update_sql = "UPDATE users SET has_seen_tutorial = TRUE WHERE id = ?";
+                                        if ($update_stmt = mysqli_prepare($link, $update_sql)) {
+                                            mysqli_stmt_bind_param($update_stmt, "i", $id);
+                                            mysqli_stmt_execute($update_stmt);
+                                            mysqli_stmt_close($update_stmt);
+                                        }
+                                        header("location: didacticiel.php");
+                                    } else {
+                                        header("location: index.php");
                                     }
-                                    // Rediriger vers le tutoriel
-                                    header("location: didacticiel.php");
-                                } else {
-                                    // Rediriger vers la page d'accueil normale
-                                    header("location: index.php");
+                                    exit;
+                                    
+                                } else { 
+                                    // ❌ Mot de passe incorrect
+                                    $login_err = "Nom d'utilisateur ou mot de passe invalide.";
+                                    record_login_attempt($username, $client_ip, false);
+                                    log_audit('LOGIN', 'users', null, null, null, 'FAILURE', 'MDP incorrect');
                                 }
-                                exit;
-                            } else { 
-                                $login_err = "Nom d'utilisateur ou mot de passe invalide.";
-                                record_login_attempt($username, $client_ip, false);
-                                log_audit('LOGIN', 'users', null, null, null, 'FAILURE', 'Mot de passe incorrect');
                             }
+                        } else { 
+                            // ❌ Utilisateur non trouvé
+                            $login_err = "Nom d'utilisateur ou mot de passe invalide.";
+                            record_login_attempt($username, $client_ip, false);
+                            log_audit('LOGIN', 'users', null, null, null, 'FAILURE', 'User non trouvé');
                         }
-                    } else { 
-                        $login_err = "Nom d'utilisateur ou mot de passe invalide.";
-                        record_login_attempt($username, $client_ip, false);
-                        log_audit('LOGIN', 'users', null, null, null, 'FAILURE', 'Utilisateur non trouvé');
+                    } else {
+                        $login_err = "Erreur système. Réessayez.";
                     }
-                } else { echo "Oops! Quelque chose s'est mal passé."; }
-                mysqli_stmt_close($stmt);
+                    mysqli_stmt_close($stmt);
+                } else {
+                    $login_err = "Erreur système. Réessayez.";
                 }
             }
         }
@@ -284,6 +293,41 @@ include '../includes/header.php';
         margin-bottom: 6px;
     }
 
+    /* CONTENEUR MOT DE PASSE */
+    .password-container {
+        position: relative;
+    }
+
+    .password-toggle {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        color: #6b7280;
+        cursor: pointer;
+        padding: 4px;
+        border-radius: 4px;
+        transition: color 0.2s ease;
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+    }
+
+    .password-toggle:hover {
+        color: #003366;
+        background: rgba(0, 51, 102, 0.05);
+    }
+
+    .password-toggle:focus {
+        outline: 2px solid #003366;
+        outline-offset: 2px;
+    }
+
     .auth-footer {
         display: flex;
         justify-content: space-between;
@@ -387,8 +431,13 @@ if(isset($_GET['registration_success'])){
                 
                 <div class="mb-4">
                     <label for="password" class="form-label"><i class="fas fa-lock me-2" aria-hidden="true"></i>Mot de passe</label>
-                    <input type="password" name="password" id="password" class="form-control <?php echo (!empty($password_err)) ? 'is-invalid' : ''; ?>" 
-                           placeholder="Entrez votre mot de passe" required aria-required="true" <?php echo (!empty($password_err)) ? 'aria-invalid="true" aria-describedby="password_error"' : ''; ?>>
+                    <div class="password-container">
+                        <input type="password" name="password" id="password" class="form-control <?php echo (!empty($password_err)) ? 'is-invalid' : ''; ?>" 
+                               placeholder="Entrez votre mot de passe" required aria-required="true" <?php echo (!empty($password_err)) ? 'aria-invalid="true" aria-describedby="password_error"' : ''; ?>>
+                        <button type="button" id="togglePassword" class="password-toggle" aria-label="Afficher/masquer le mot de passe">
+                            <i class="fas fa-eye" aria-hidden="true"></i>
+                        </button>
+                    </div>
                     <?php if(!empty($password_err)): ?>
                         <span class="invalid-feedback" id="password_error" role="alert"><?php echo $password_err; ?></span>
                     <?php endif; ?>
@@ -412,5 +461,25 @@ if(isset($_GET['registration_success'])){
         </div>
     </div>
 </div>
+
+<script>
+// Toggle password visibility
+document.getElementById('togglePassword').addEventListener('click', function() {
+    const passwordInput = document.getElementById('password');
+    const toggleIcon = this.querySelector('i');
+    
+    if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        toggleIcon.classList.remove('fa-eye');
+        toggleIcon.classList.add('fa-eye-slash');
+        this.setAttribute('aria-label', 'Masquer le mot de passe');
+    } else {
+        passwordInput.type = 'password';
+        toggleIcon.classList.remove('fa-eye-slash');
+        toggleIcon.classList.add('fa-eye');
+        this.setAttribute('aria-label', 'Afficher le mot de passe');
+    }
+});
+</script>
 
 <?php include '../includes/footer.php'; ?>

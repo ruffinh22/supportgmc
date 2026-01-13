@@ -314,6 +314,8 @@ include '../includes/header.php';
 
     <!-- Tableau des logs -->
     <?php if (!empty($logs)): ?>
+    <div class="table-responsive-wrapper">
+        <div class="table-responsive">
         <table class="logs-table">
             <thead>
                 <tr>
@@ -375,6 +377,8 @@ include '../includes/header.php';
                 <?php endforeach; ?>
             </tbody>
         </table>
+        </div>
+    </div>
 
         <!-- Pagination -->
         <div class="pagination">
@@ -395,5 +399,14 @@ include '../includes/header.php';
         </div>
     <?php endif; ?>
 </div>
+
+<script>
+    // Initialiser les optimisations responsive mobile pour les tableaux
+    document.addEventListener('DOMContentLoaded', function() {
+        if (typeof initTableMobileOptimizations === 'function') {
+            initTableMobileOptimizations();
+        }
+    });
+</script>
 
 <?php include '../includes/footer.php'; ?>

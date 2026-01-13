@@ -532,8 +532,9 @@ if($res_list === false) {
             </form>
         </div>
     </div>
-    <div class="card-body table-responsive">
-        <table class="table table-hover align-middle table-sm shadow-sm" style="max-width: 1200px; font-size: 0.875rem; border-radius: 10px; overflow: hidden; border: 1px solid rgba(0, 51, 102, 0.1);">
+    <div class="table-responsive-wrapper">
+        <div class="card-body table-responsive">
+            <table class="table table-hover align-middle table-sm shadow-sm" style="max-width: 1200px; font-size: 0.875rem; border-radius: 10px; overflow: hidden; border: 1px solid rgba(0, 51, 102, 0.1);">
             <thead class="table-header-professional">
                 <tr>
                     <th>Titre</th>
@@ -596,6 +597,7 @@ if($res_list === false) {
                 <?php endif; ?>
             </tbody>
         </table>
+        </div>
     </div>
         <div class="card-footer bg-light border-0">
             <div class="row align-items-center">

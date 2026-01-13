@@ -284,8 +284,9 @@ $total_budget = array_sum(array_column($specifications, 'budget_estimation'));
             </div>
         </div>
         <div class="card-body">
-            <div class="table-responsive">
-                <table id="specificationsTable" class="table table-hover align-middle shadow-sm table-bordered" style="width:100%; font-size: 0.95rem; border-radius: 10px; overflow: hidden; border: 1px solid rgba(0, 51, 102, 0.1);">
+            <div class="table-responsive-wrapper">
+                <div class="table-responsive">
+                    <table id="specificationsTable" class="table table-hover align-middle shadow-sm table-bordered" style="width:100%; font-size: 0.95rem; border-radius: 10px; overflow: hidden; border: 1px solid rgba(0, 51, 102, 0.1);">
                     <thead class="table-header-institutional">
                         <tr>
                             <th><i class="fas fa-project-diagram me-1"></i>Nom du Projet</th>
